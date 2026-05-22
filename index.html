@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RIVO Health | Support Manual & KB v1.1</title>
+<title>RIVO Health | Support Manual & KB v1.2</title>
 <style>
 :root{--primary:#0F6E56;--primary-light:#E1F5EE;--primary-mid:#1D9E75;--warn:#BA7517;--warn-light:#FAEEDA;--danger:#A32D2D;--danger-light:#FCEBEB;--info:#185FA5;--info-light:#E6F1FB;--purple:#533AB9;--purple-light:#EEEDFE;--bg:#f8f9f7;--surface:#fff;--border:#e2e5e0;--text:#1a1f1a;--muted:#5a6359;--hint:#8a9489;--r:10px;--rs:6px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -14,14 +14,19 @@ body{font-family:Georgia,serif;background:var(--bg);color:var(--text);font-size:
 .sb-logo{font-size:17px;font-weight:700;color:var(--primary)}
 .sb-sub{font-size:10px;color:var(--hint);font-family:sans-serif;text-transform:uppercase;letter-spacing:.6px;margin-top:2px}
 .sb-ver{font-size:10px;background:var(--primary-light);color:var(--primary);padding:2px 7px;border-radius:20px;font-family:sans-serif;font-weight:700;margin-top:6px;display:inline-block}
-.sb-search{padding:10px 14px;border-bottom:1px solid var(--border);position:relative}
-.sb-search input{width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:var(--rs);font-size:13px;font-family:sans-serif;background:var(--bg);color:var(--text);outline:none}
-.sb-search input:focus{border-color:var(--primary-mid)}
-.sr{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);position:absolute;left:14px;right:14px;top:100%;z-index:100;display:none;max-height:280px;overflow-y:auto}
-.sr-item{padding:9px 12px;border-bottom:1px solid var(--border);cursor:pointer;font-size:12px;font-family:sans-serif}
+.sb-search{display:none}
+.sr{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);position:absolute;z-index:200;display:none;max-height:380px;overflow-y:auto;box-shadow:0 8px 24px rgba(0,0,0,0.12);left:0;right:0;top:calc(100% + 6px)}
+.sr-item{padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;font-size:13px;font-family:sans-serif;display:flex;flex-direction:column;gap:3px}
 .sr-item:last-child{border-bottom:none}
-.sr-item:hover{background:var(--bg)}
-.sr-sec{font-size:10px;color:var(--hint);margin-top:1px}
+.sr-item:hover{background:var(--primary-light)}
+.sr-title{font-size:13px;font-family:sans-serif;font-weight:600;color:var(--text)}
+.sr-item:hover .sr-title{color:var(--primary)}
+.sr-sec{font-size:11px;color:var(--hint)}
+.search-wrap{flex:1;display:flex;justify-content:center;align-items:center;position:relative;max-width:540px;margin:0 auto}
+.search-wrap input{width:100%;padding:9px 16px 9px 40px;border:1.5px solid var(--border);border-radius:24px;font-size:13px;font-family:sans-serif;background:var(--bg);color:var(--text);outline:none;transition:all .2s}
+.search-wrap input:focus{border-color:var(--primary-mid);background:var(--surface);box-shadow:0 0 0 3px var(--primary-light)}
+.search-wrap input::placeholder{color:var(--hint)}
+.search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--hint);font-size:14px;pointer-events:none}
 .nav-sec{padding:5px 0}
 .nav-lbl{font-size:10px;font-family:sans-serif;text-transform:uppercase;letter-spacing:.8px;color:var(--hint);padding:7px 16px 2px;font-weight:700}
 .nav-item{display:flex;align-items:center;gap:8px;padding:7px 16px;font-size:12px;font-family:sans-serif;color:var(--muted);cursor:pointer;border-left:3px solid transparent;transition:all .15s}
@@ -32,6 +37,7 @@ body{font-family:Georgia,serif;background:var(--bg);color:var(--text);font-size:
 .nav-badge{margin-left:auto;font-size:9px;padding:1px 6px;border-radius:20px;font-weight:700}
 .nb-red{background:var(--danger-light);color:var(--danger)}
 .nb-amber{background:var(--warn-light);color:var(--warn)}
+.nb-green{background:var(--primary-light);color:var(--primary)}
 .main{flex:1;overflow-y:auto}
 .topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
 .tbc{font-size:13px;font-family:sans-serif;color:var(--muted)}
@@ -40,7 +46,7 @@ body{font-family:Georgia,serif;background:var(--bg);color:var(--text);font-size:
 .btn{padding:5px 12px;border-radius:var(--rs);font-size:12px;font-family:sans-serif;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--muted);transition:all .15s}
 .btn:hover{background:var(--bg);color:var(--text)}
 .btn-p{background:var(--primary);color:#fff;border-color:var(--primary)}
-.btn-p:hover{background:var(--primary-mid);border-color:var(--primary-mid);color:#fff}
+.btn-p:hover{background:var(--primary-mid);color:#fff}
 .btn-r{background:var(--danger);color:#fff;border-color:var(--danger)}
 .content{padding:32px 36px;max-width:900px}
 .section{display:none}
@@ -73,6 +79,7 @@ tr:hover td{background:var(--bg)}
 .tb{background:var(--info-light);color:var(--info)}
 .tp{background:var(--purple-light);color:var(--purple)}
 .tgr{background:#f0f0f0;color:var(--muted)}
+.t1{background:#E8F4E8;color:#1a5c1a;font-size:11px;font-family:sans-serif;font-weight:700;padding:2px 8px;border-radius:20px}
 .tabs{display:flex;gap:2px;border-bottom:2px solid var(--border);margin-bottom:16px;flex-wrap:wrap}
 .tab{padding:7px 14px;font-size:12px;font-family:sans-serif;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;color:var(--muted);font-weight:600;transition:all .15s}
 .tab:hover{color:var(--text)}
@@ -99,19 +106,12 @@ tr:hover td{background:var(--bg)}
 .steps li::before{content:counter(step);position:absolute;left:-16px;top:7px;width:28px;height:28px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:sans-serif}
 .script{background:#f0f4f1;border:1px solid var(--border);border-radius:var(--r);padding:14px 18px;margin:12px 0;font-family:sans-serif;font-size:13px;line-height:1.75;color:var(--text);font-style:italic}
 .slbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--primary);margin-bottom:6px;font-style:normal}
-.qref{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:16px 0}
+.qref{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:16px 0}
 .qcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;cursor:pointer;transition:all .15s}
 .qcard:hover{border-color:var(--primary-mid);background:var(--primary-light)}
 .qi{font-size:18px;margin-bottom:4px}
 .ql{font-size:13px;font-family:sans-serif;font-weight:700;color:var(--text)}
 .qd{font-size:11px;font-family:sans-serif;color:var(--hint);margin-top:2px}
-.cblock{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin:10px 0}
-.cblock-h{background:var(--danger-light);padding:10px 14px;font-size:12px;font-family:sans-serif;font-weight:700;color:var(--danger)}
-.cblock-ws{padding:10px 14px;background:#fff9f0;border-top:1px solid var(--border);font-size:12px;font-family:sans-serif}
-.cblock-wslbl{font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.4px;color:var(--warn);margin-bottom:4px}
-.cblock-ns{padding:10px 14px;border-top:1px solid var(--border);font-size:12px;font-family:sans-serif}
-.cblock-nslbl{font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.4px;color:var(--primary);margin-bottom:4px}
-.link{color:var(--info);text-decoration:underline;cursor:pointer;font-family:sans-serif;font-size:13px}
 .ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
 .ref-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px}
 .ref-label{font-size:10px;font-family:sans-serif;color:var(--hint);text-transform:uppercase;letter-spacing:.4px;font-weight:700;margin-bottom:4px}
@@ -119,7 +119,7 @@ tr:hover td{background:var(--bg)}
 .ref-val a{color:var(--info);font-weight:400}
 .risk-high{background:var(--danger-light);border-left:4px solid var(--danger);padding:3px 8px;border-radius:var(--rs);font-size:11px;font-family:sans-serif;font-weight:700;color:var(--danger);white-space:nowrap}
 .risk-med{background:var(--warn-light);border-left:4px solid var(--warn);padding:3px 8px;border-radius:var(--rs);font-size:11px;font-family:sans-serif;font-weight:700;color:var(--warn);white-space:nowrap}
-.risk-low{background:var(--info-light);border-left:4px solid var(--info);padding:3px 8px;border-radius:var(--rs);font-size:11px;font-family:sans-serif;font-weight:700;color:var(--info);white-space:nowrap}
+.new-badge{background:#E8F4E8;color:#1a5c1a;font-size:10px;font-family:sans-serif;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:8px}
 @media print{.sidebar,.topbar{display:none}.section{display:block!important}.content{padding:0;max-width:100%}}
 </style>
 </head>
@@ -129,16 +129,13 @@ tr:hover td{background:var(--bg)}
   <div class="sb-head">
     <div class="sb-logo">RIVO Health</div>
     <div class="sb-sub">Support Manual & KB</div>
-    <div class="sb-ver">V1.1 — Website Reviewed</div>
+
   </div>
-  <div class="sb-search">
-    <input type="text" placeholder="Search terms, SOPs, scripts..." id="si" oninput="doSearch(this.value)">
-    <div class="sr" id="sr"></div>
-  </div>
+
   <nav class="nav-sec">
     <div class="nav-lbl">Quick Access</div>
     <a class="nav-item active" onclick="go('home')"><span class="nav-num">🏠</span> Home & Quick Nav</a>
-    <a class="nav-item" onclick="go('refs')"><span class="nav-num">🔗</span> Links & Contacts</a>
+    <a class="nav-item" onclick="go('refs')"><span class="nav-num">🔗</span> Agent Tools & Access</a>
   </nav>
   <nav class="nav-sec">
     <div class="nav-lbl">Foundation</div>
@@ -163,17 +160,22 @@ tr:hover td{background:var(--bg)}
   <nav class="nav-sec">
     <div class="nav-lbl">Reference</div>
     <a class="nav-item" onclick="go('s12')"><span class="nav-num">12</span> TBC / Pending Items <span class="nav-badge nb-amber">18</span></a>
-    <a class="nav-item" onclick="go('s13')"><span class="nav-num">13</span> Website Contradictions <span class="nav-badge nb-red">8</span></a>
+    <a class="nav-item" onclick="go('s13')"><span class="nav-num">13</span> Website Contradictions <span class="nav-badge nb-red">7</span></a>
   </nav>
 </aside>
 
 <div class="main">
   <div class="topbar">
     <div class="tbc" id="bc">Home</div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="si" placeholder="Search scripts, policies, phrases, scenarios..." oninput="doSearch(this.value)" autocomplete="off">
+      <div class="sr" id="sr"></div>
+    </div>
     <div class="tbr">
       <button class="btn" onclick="window.print()">Print</button>
-      <button class="btn btn-r" onclick="go('s13')">⚠ Website Contradictions</button>
-      <button class="btn btn-p" onclick="go('s3')">Compliance Rules</button>
+      <button class="btn btn-r" onclick="go('s13')">⚠ Contradictions</button>
+      <button class="btn btn-p" onclick="go('s3')">Compliance</button>
     </div>
   </div>
 
@@ -181,50 +183,43 @@ tr:hover td{background:var(--bg)}
 
     <!-- HOME -->
     <div class="section active" id="home">
-      <div class="stag">RIVO Health · Internal · V1.1</div>
+      <div class="stag">RIVO Health · Internal</div>
       <h1>Support Process Manual & Knowledge Base</h1>
-      <p class="sdesc">Written in plain language for all agents — new and experienced. Includes a live review of the RIVO website and highlights where website content conflicts with compliance rules.</p>
-
-      <div class="callout red">
-        <div class="ct">New in V1.1 — Website Review Added</div>
-        <div class="cb">The RIVO website (rivohealth.co) was reviewed and compared against this manual. <strong>8 contradictions were found</strong> — including the "96.8% success rate," compounded medication FDA status, and Tirzepatide side-effect claims. See <a href="#" onclick="go('s13');return false;" style="color:var(--danger);font-weight:700">Section 13</a> for all contradictions and exact scripts for each one.</div>
-      </div>
+      <p class="sdesc">Written in plain language for all agents. Includes website contradiction guidance and full call scripts from source materials.</p>
 
       <div class="callout blue">
         <div class="ct">Note for new agents</div>
-        <div class="cb">Start with Section 2 (Key Terms), then read Sections 1–5 before taking any calls. Every medical term and product name is explained in plain language. You do not need a healthcare background — follow the process, use the approved scripts, and escalate anything you are unsure about.</div>
+        <div class="cb">Start with Section 2 (Key Terms), then read Sections 1–5 before taking any calls. Every term is explained in plain language. Follow the process, use approved scripts, escalate anything you are unsure about.</div>
       </div>
 
       <h2>Quick Navigation</h2>
       <div class="qref">
-        <div class="qcard" onclick="go('refs')"><div class="qi">🔗</div><div class="ql">Links & Contacts</div><div class="qd">Website, portal, phone, email</div></div>
-        <div class="qcard" onclick="go('s2')"><div class="qi">📖</div><div class="ql">Key Terms</div><div class="qd">VAST, NAD+, GLP-1, compounded...</div></div>
+        <div class="qcard" onclick="go('refs')"><div class="qi">🔗</div><div class="ql">Agent Tools & Access</div><div class="qd">Website, portal, phone, email</div></div>
+        <div class="qcard" onclick="go('s2')"><div class="qi">📖</div><div class="ql">Key Terms</div><div class="qd">Retatrutide, GLP-1, compounded...</div></div>
         <div class="qcard" onclick="go('s3')"><div class="qi">🚫</div><div class="ql">Compliance Rules</div><div class="qd">What you can and cannot say</div></div>
+        <div class="qcard" onclick="go('s4')"><div class="qi">💊</div><div class="ql">Products</div><div class="qd">Retatrutide · Sema · Tirz · NAD+</div></div>
         <div class="qcard" onclick="go('s6')"><div class="qi">📋</div><div class="ql">Support SOPs</div><div class="qd">Step-by-step for each scenario</div></div>
         <div class="qcard" onclick="go('s7')"><div class="qi">🔁</div><div class="ql">Lead Recovery</div><div class="qd">Form done, no checkout yet</div></div>
-        <div class="qcard" onclick="go('s8')"><div class="qi">🚨</div><div class="ql">Escalation Rules</div><div class="qd">When and where to escalate</div></div>
         <div class="qcard" onclick="go('s9')"><div class="qi">💬</div><div class="ql">Scripts & Templates</div><div class="qd">Call, SMS, email scripts</div></div>
-        <div class="qcard" onclick="go('s13')"><div class="qi">⚠️</div><div class="ql">Website Contradictions</div><div class="qd">8 conflicts + exact scripts</div></div>
+        <div class="qcard" onclick="go('s13')"><div class="qi">⚠️</div><div class="ql">Website Contradictions</div><div class="qd">7 conflicts + exact scripts</div></div>
       </div>
     </div>
 
     <!-- QUICK REF -->
     <div class="section" id="refs">
       <div class="stag">Agent Quick Reference</div>
-      <h1>Links, Contacts & Tools</h1>
-      <p class="sdesc">Everything you need at the start of every shift. Bookmark this section.</p>
-
+      <h1>Agent Tools & Access</h1>
+      <p class="sdesc">Everything you need at the start of every shift.</p>
       <div class="ref-grid">
         <div class="ref-card"><div class="ref-label">RIVO Website</div><div class="ref-val"><a href="https://rivohealth.co" target="_blank">rivohealth.co</a></div></div>
         <div class="ref-card"><div class="ref-label">Patient Portal</div><div class="ref-val"><a href="https://my.rivohealth.co" target="_blank">my.rivohealth.co</a></div></div>
         <div class="ref-card"><div class="ref-label">Weight Loss Intake Link</div><div class="ref-val"><a href="https://my.rivohealth.co/intake/weight-loss" target="_blank">my.rivohealth.co/intake/weight-loss</a></div></div>
-        <div class="ref-card"><div class="ref-label">Medication Safety Info</div><div class="ref-val"><a href="https://exclusive.joinfridays.com/medications-safety-information" target="_blank">View Safety Info Page</a></div></div>
         <div class="ref-card"><div class="ref-label">Support Email</div><div class="ref-val"><a href="mailto:hello@rivohealth.co">hello@rivohealth.co</a></div></div>
-        <div class="ref-card"><div class="ref-label">Support Phone</div><div class="ref-val">1 (800) 705-8140</div></div>
+        <div class="ref-card"><div class="ref-label">Support Phone</div><div class="ref-val">+1 (888) 923-7597</div></div>
         <div class="ref-card"><div class="ref-label">Company Address</div><div class="ref-val" style="font-size:12px;font-weight:400">1309 Coffeen Avenue STE 1200<br>Sheridan, Wyoming 82801</div></div>
         <div class="ref-card"><div class="ref-label">Legal Entity</div><div class="ref-val" style="font-size:12px;font-weight:400">Rivo Health, Inc.</div></div>
+        <div class="ref-card"><div class="ref-label">Clinical Provider Network</div><div class="ref-val" style="font-size:12px;font-weight:400">Rimo Health (US-licensed doctors)</div></div>
       </div>
-
       <div class="callout amber">
         <div class="ct">Placeholders — Update When Confirmed</div>
         <div class="cb">
@@ -234,22 +229,20 @@ tr:hover td{background:var(--bg)}
         </div>
       </div>
 
-      <h2>Key Pricing (Confirmed from Website)</h2>
-      <div class="tw"><table>
-        <tr><th>Product</th><th>Monthly Price</th><th>Notes</th></tr>
-        <tr><td>Semaglutide</td><td><strong>From $149/mo</strong></td><td>Most affordable GLP-1 option</td></tr>
-        <tr><td>Tirzepatide</td><td><strong>From $199/mo</strong></td><td>Dual-action GLP-1/GIP option</td></tr>
-      </table></div>
+      <h2>Agent Tools & Access</h2>
+      <div class="ref-grid">
+        <div class="ref-card"><div class="ref-label">Main Communication Channel</div><div class="ref-val">Slack — Invitation from RIVO</div></div>
+        <div class="ref-card"><div class="ref-label">Webmail Login</div><div class="ref-val"><a href="https://login.bluehost.com/hosting/webmail" target="_blank">login.bluehost.com/hosting/webmail</a></div></div>
+        <div class="ref-card"><div class="ref-label">Email Address</div><div class="ref-val">andrea@geocaresupport.com</div></div>
 
-      <h2>What Is Included in Every Plan</h2>
-      <ul class="cl">
-        <li>Unlimited provider visits</li>
-        <li>Nutrition and mental health coaching</li>
-        <li>SESH fitness app</li>
-        <li>1-on-1 dietitian and journey support</li>
-        <li>Fridays membership (included at no extra cost)</li>
-        <li>Cancel or pause anytime</li>
-      </ul>
+      </div>
+      <h2>Confirmed Pricing</h2>
+      <div class="tw"><table>
+        <tr><th>Product</th><th>Price</th><th>Status</th></tr>
+        <tr><td><strong>Retatrutide</strong> <span class="new-badge">#1 Product</span></td><td>TBC</td><td><span class="tag tg">Current #1</span></td></tr>
+        <tr><td>Semaglutide</td><td><strong>From $149/mo</strong></td><td><span class="tag tg">Confirmed</span></td></tr>
+        <tr><td>Tirzepatide</td><td><strong>From $199/mo</strong></td><td><span class="tag tg">Confirmed</span></td></tr>
+      </table></div>
     </div>
 
     <!-- S1 -->
@@ -260,23 +253,29 @@ tr:hover td{background:var(--bg)}
         <div class="ct">Customer Promise</div>
         <div class="cb">Customers can complete an online process, be reviewed by a licensed provider where required, and receive treatment delivered discreetly to their door — without needing an in-person doctor visit.</div>
       </div>
-      <p class="prose">RIVO Health (legal entity: Rivo Health, Inc.) is a US-based telehealth company at rivohealth.co. It provides online access to GLP-1 weight loss medications — Semaglutide and Tirzepatide — through a fully online process. Customers fill out a health form, get reviewed by a licensed provider from Rimo Health (the clinical provider network), and if approved, receive their medication delivered discreetly to their home.</p>
+      <p class="prose">RIVO Health (legal entity: Rivo Health, Inc.) is a US-based telehealth company at rivohealth.co. It provides online access to GLP-1 weight loss medications through a fully online process. Customers are reviewed by licensed providers from Rimo Health and if approved, receive medication delivered discreetly to their home.</p>
 
-      <h2>Related Brands Agents Need to Know</h2>
+      <h2>Current Products</h2>
       <div class="tw"><table>
-        <tr><th>Brand</th><th>What It Is</th><th>How to Handle</th></tr>
-        <tr><td><strong>Fridays</strong></td><td>A wellness membership included with every RIVO plan at no extra cost. Some website content uses Fridays and RIVO interchangeably.</td><td>If asked: "Fridays is a wellness membership included with your RIVO plan at no additional cost."</td></tr>
-        <tr><td><strong>SESH</strong></td><td>A fitness app included with every RIVO plan.</td><td>If asked: "SESH is a fitness app included with your plan to support your weight loss journey."</td></tr>
-        <tr><td><strong>Rimo Health</strong></td><td>The network of US-licensed doctors that handles all provider reviews and prescriptions.</td><td>Do not proactively name. Refer to as "the licensed provider" or "the clinical team."</td></tr>
+        <tr><th>Product</th><th>Type</th><th>Price</th><th>Notes</th></tr>
+        <tr><td><strong>Retatrutide</strong> <span class="new-badge">#1</span></td><td>Triple-action GLP-1/GIP/GCG</td><td>TBC</td><td>RIVO's most advanced formula</td></tr>
+        <tr><td>Semaglutide</td><td>GLP-1</td><td>$149/mo</td><td>Affordable option</td></tr>
+        <tr><td>Tirzepatide</td><td>GLP-1/GIP dual</td><td>$199/mo</td><td>Dual-action option</td></tr>
       </table></div>
 
-      <h2>What RIVO Is Built Around</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px"><div style="font-size:10px;font-family:sans-serif;color:var(--hint);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Pillar 1</div><div style="font-size:14px;font-weight:700;font-family:sans-serif">Convenience</div></div>
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px"><div style="font-size:10px;font-family:sans-serif;color:var(--hint);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Pillar 2</div><div style="font-size:14px;font-weight:700;font-family:sans-serif">Privacy</div></div>
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px"><div style="font-size:10px;font-family:sans-serif;color:var(--hint);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Pillar 3</div><div style="font-size:14px;font-weight:700;font-family:sans-serif">Speed</div></div>
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px"><div style="font-size:10px;font-family:sans-serif;color:var(--hint);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Pillar 4</div><div style="font-size:14px;font-weight:700;font-family:sans-serif">Support</div></div>
-      </div>
+      <h2>What Is Included in Every Plan</h2>
+      <ul class="cl">
+        <li>Unlimited provider visits</li>
+        <li>Nutrition and mental health coaching</li>
+        <li>1-on-1 dietitian and journey support</li>
+        <li>Cancel or pause anytime</li>
+      </ul>
+
+      <h2>Clinical Network</h2>
+      <div class="tw"><table>
+        <tr><th>Name</th><th>What It Is</th><th>How to Handle</th></tr>
+        <tr><td><strong>Rimo Health</strong></td><td>Network of US-licensed doctors that handles all provider reviews and prescriptions for RIVO customers.</td><td>Do not proactively name. Refer to as "the licensed provider" or "the clinical team."</td></tr>
+      </table></div>
     </div>
 
     <!-- S2 -->
@@ -284,8 +283,6 @@ tr:hover td{background:var(--bg)}
       <div class="stag">Section 2</div>
       <h1>Key Terms Explained</h1>
       <p class="sdesc">Every term you will encounter — explained in plain language. Click any term to expand it.</p>
-      <div class="callout blue"><div class="ct">For new agents</div><div class="cb">Read all of these before your first call. Knowing these terms will make everything else in this manual click into place.</div></div>
-
       <div id="terms"></div>
     </div>
 
@@ -293,8 +290,7 @@ tr:hover td{background:var(--bg)}
     <div class="section" id="s3">
       <div class="stag">Section 3</div>
       <h1>Compliance Rules</h1>
-      <p class="sdesc">These rules apply to every interaction, every channel, every agent.</p>
-      <div class="callout red"><div class="ct">The Golden Rule</div><div class="cb">Support agents are not doctors and must never give medical advice. When in doubt: escalate. It is always safer to escalate than to answer something you are not confident about.</div></div>
+      <div class="callout red"><div class="ct">The Golden Rule</div><div class="cb">Support agents are not doctors and must never give medical advice. When in doubt: escalate.</div></div>
 
       <div class="tabs">
         <div class="tab active" onclick="st(this,'c-can')">What support CAN do</div>
@@ -305,14 +301,14 @@ tr:hover td{background:var(--bg)}
         <ul class="cl">
           <li>Explain how the RIVO process works from start to finish</li>
           <li>Explain how customers fill out and submit the intake form</li>
-          <li>Explain how the online provider review process works (without predicting outcomes)</li>
+          <li>Explain how the online provider review works (without predicting outcomes)</li>
           <li>Explain how prescriptions are processed (general level only)</li>
           <li>Explain delivery and shipping (general level only)</li>
           <li>Explain billing, subscriptions, and renewals</li>
-          <li>Share confirmed pricing: Sema from $149/mo, Tirz from $199/mo</li>
+          <li>Share confirmed pricing: Sema $149/mo, Tirz $199/mo, Retatrutide TBC</li>
           <li>Confirm what is included in the plan</li>
           <li>Direct customers to cancel/pause through my.rivohealth.co</li>
-          <li>Share the medication safety information page when asked about FDA status</li>
+          <li>Encourage course completion — most people see results in the second month</li>
           <li>Explain when something needs to be escalated</li>
         </ul>
       </div>
@@ -328,31 +324,29 @@ tr:hover td{background:var(--bg)}
           <li>Tell a customer to start, stop, or change medication</li>
           <li>Answer side effect questions as medical advice</li>
           <li>Pressure a customer to complete checkout</li>
-          <li>Discuss RIVO's internal costs or margins</li>
-          <li>Promise a specific amount of weight loss</li>
+          <li>Proactively mention upcoming renewals — this may prompt the customer to cancel</li>
+          <li>Promise specific weight loss results</li>
         </ul>
       </div>
       <div class="tab-panel" id="c-dns">
         <div class="tw"><table>
           <tr><th>Never say this</th><th>Why it is a problem</th></tr>
           <tr><td>"You are approved."</td><td>Only the provider can approve after reviewing the intake.</td></tr>
-          <tr><td>"This will definitely work."</td><td>No medical outcome can be guaranteed to any individual.</td></tr>
+          <tr><td>"This will definitely work."</td><td>No medical outcome can be guaranteed.</td></tr>
           <tr><td>"You will lose X pounds."</td><td>Specific weight loss results cannot be promised.</td></tr>
-          <tr><td>"There are no side effects."</td><td>All medications can have side effects. This is medically inaccurate.</td></tr>
-          <tr><td>"It is FDA-approved."</td><td>RIVO's compounded medications are NOT FDA-approved. Saying this is a compliance violation.</td></tr>
-          <tr><td>"96.8% of people succeed, so you will too."</td><td>This figure reflects fulfillment performance, not individual clinical outcomes.</td></tr>
-          <tr><td>"Tirzepatide has fewer side effects."</td><td>This is a medical comparison claim. Escalate side effect questions to the clinical team.</td></tr>
+          <tr><td>"There are no side effects."</td><td>All medications can have side effects.</td></tr>
+          <tr><td>"It is FDA-approved."</td><td>RIVO's compounded medications are NOT FDA-approved. Serious compliance violation.</td></tr>
+          <tr><td>"96.8% of people succeed, so you will too."</td><td>Reflects fulfillment performance, not individual clinical outcomes.</td></tr>
+          <tr><td>"Tirzepatide has fewer side effects."</td><td>Medical comparison claim. Escalate side effect questions.</td></tr>
+          <tr><td>"Your renewal is coming up soon."</td><td>Proactively mentioning renewal may prompt the customer to cancel.</td></tr>
           <tr><td>"The provider will definitely prescribe it."</td><td>Only the provider decides after reviewing the intake.</td></tr>
-          <tr><td>"This is better than seeing a doctor."</td><td>Non-compliant. Do not say this.</td></tr>
         </table></div>
       </div>
 
       <hr>
-      <h2>Safe Default Line for Medical Questions</h2>
-      <div class="script"><div class="slbl">Use this exact wording</div>"That is a medical question, so I do not want to give you the wrong advice. The licensed provider is the right person to review that. I can help make sure your question is routed to the right team."</div>
-
-      <h2>Safe Default Line for FDA / Compounded Medication Questions</h2>
-      <div class="script"><div class="slbl">Use this exact wording</div>"The medications are produced in FDA-regulated facilities, but as compounded medications they are not FDA-approved in the same way as brand-name drugs. Your provider reviews your information and determines whether the medication is appropriate for you. I can also share our medication safety information page for full details."</div>
+      <h2>Safe Default Lines</h2>
+      <div class="script"><div class="slbl">Medical question</div>"That is a medical question, so I do not want to give you the wrong advice. The licensed provider is the right person to review that. I can help make sure your question is routed to the right team."</div>
+      <div class="script"><div class="slbl">FDA / compounded medication question</div>"The medications are produced in FDA-regulated facilities, but as compounded medications they are not FDA-approved in the same way as brand-name drugs. Your provider reviews your information and determines whether the medication is appropriate for you."</div>
     </div>
 
     <!-- S4 -->
@@ -360,50 +354,64 @@ tr:hover td{background:var(--bg)}
       <div class="stag">Section 4</div>
       <h1>Products & Talking Points</h1>
       <div class="tabs">
-        <div class="tab active" onclick="st(this,'p-sema')">Semaglutide ($149/mo)</div>
+        <div class="tab active" onclick="st(this,'p-ret')">Retatrutide (#1)</div>
+        <div class="tab" onclick="st(this,'p-sema')">Semaglutide ($149/mo)</div>
         <div class="tab" onclick="st(this,'p-tirz')">Tirzepatide ($199/mo)</div>
         <div class="tab" onclick="st(this,'p-nad')">NAD+ / Wellness</div>
         <div class="tab" onclick="st(this,'p-vast')">Men's Health (VAST)</div>
       </div>
-      <div class="tab-panel active" id="p-sema">
-        <div class="callout blue"><div class="ct">What it is in plain language</div><div class="cb">Semaglutide is a GLP-1 medication used for weight management. RIVO offers it as a compounded version starting at $149/mo. Available as an injection or oral form. A licensed provider must approve the customer before they receive it.</div></div>
+
+      <div class="tab-panel active" id="p-ret">
+        <div class="callout green"><div class="ct">RIVO's #1 Current Product</div><div class="cb">Retatrutide is RIVO's current number one weight loss medication. It is a triple-action GLP-1/GIP/GCG formula — the most advanced option in RIVO's range. It is a compounded medication. Pricing and exact format are TBC.</div></div>
+        <div class="tw"><table>
+          <tr><th>Area</th><th>Details</th></tr>
+          <tr><td>Position</td><td><strong>RIVO's current #1 product</strong></td></tr>
+          <tr><td>Mechanism</td><td>Triple-action: GLP-1 + GIP + GCG</td></tr>
+          <tr><td>Best described as</td><td>"Our most advanced GLP-1 weight loss option"</td></tr>
+          <tr><td>Starting price</td><td><span class="tag ta">TBC</span></td></tr>
+          <tr><td>Available as</td><td><span class="tag ta">TBC — confirm with RIVO Admin</span></td></tr>
+          <tr><td>What to focus on</td><td>Most comprehensive formula, online process, no in-person visit, licensed provider review, discreet delivery</td></tr>
+          <tr><td><span class="tag tr">Never promise</span></td><td>Specific weight loss, guaranteed approval, FDA approval, no side effects</td></tr>
+          <tr><td><span class="tag tg">Safe phrasing</span></td><td>"Results can vary by person. The provider will review your intake and determine whether treatment is appropriate."</td></tr>
+        </table></div>
+      </div>
+
+      <div class="tab-panel" id="p-sema">
+        <div class="callout blue"><div class="ct">What it is in plain language</div><div class="cb">Semaglutide is a GLP-1 medication used for weight management. RIVO offers it as a compounded version starting at $149/mo. Available as an injection or oral form. A licensed provider must approve before the customer receives it.</div></div>
         <div class="tw"><table>
           <tr><th>Area</th><th>Details</th></tr>
           <tr><td>Starting price</td><td><strong>$149/mo</strong></td></tr>
           <tr><td>Best described as</td><td>The popular, affordable GLP-1 option</td></tr>
-          <tr><td>Available as</td><td>Injection or oral</td></tr>
-          <tr><td>Included in plan</td><td>Provider visits, nutrition coaching, mental health coaching, SESH app, 1-on-1 dietitian, Fridays membership</td></tr>
-          <tr><td>What to focus on</td><td>Online process, no in-person visit, discreet delivery, licensed provider review, full support included</td></tr>
+          <tr><td>What to focus on</td><td>Online process, no in-person visit, discreet delivery, licensed provider review</td></tr>
           <tr><td><span class="tag tr">Never promise</span></td><td>Specific weight loss, guaranteed approval, no side effects, FDA approval</td></tr>
           <tr><td><span class="tag tg">Safe phrasing</span></td><td>"Results can vary by person. The provider will review your intake and determine whether treatment is appropriate."</td></tr>
         </table></div>
       </div>
+
       <div class="tab-panel" id="p-tirz">
-        <div class="callout blue"><div class="ct">What it is in plain language</div><div class="cb">Tirzepatide is a dual-action GLP-1/GIP medication. It targets two hunger-related pathways. RIVO offers it as a compounded version starting at $199/mo. Positioned as the more powerful option. A licensed provider must approve before the customer receives it.</div></div>
-        <div class="callout red"><div class="ct">Website Contradiction — Read Before Talking About Tirzepatide</div><div class="cb">The website describes Tirzepatide as having a "reduced side-effect profile" and being "highest rated for clinical weight loss." Agents must never repeat these as personal guarantees. See <a href="#" onclick="go('s13');return false;" style="color:var(--danger);font-weight:700">Section 13, Contradiction 3</a> for the exact script to use.</div></div>
+        <div class="callout blue"><div class="ct">What it is in plain language</div><div class="cb">Tirzepatide is a dual-action GLP-1/GIP medication starting at $199/mo. Targets two hunger-related pathways. A licensed provider must approve before the customer receives it.</div></div>
+        <div class="callout red"><div class="ct">Website Contradiction — Read Before Talking About Tirzepatide</div><div class="cb">The website describes Tirzepatide as having a "reduced side-effect profile" and being "highest rated." Agents must never repeat these as personal guarantees. See <a href="#" onclick="go('s13');return false;" style="color:var(--danger);font-weight:700">Section 13, Contradiction 3</a>.</div></div>
         <div class="tw"><table>
           <tr><th>Area</th><th>Details</th></tr>
           <tr><td>Starting price</td><td><strong>$199/mo</strong></td></tr>
-          <tr><td>Best described as</td><td>The dual-action GLP-1/GIP option — more powerful formula</td></tr>
-          <tr><td>Available as</td><td>Injection or oral</td></tr>
-          <tr><td>Included in plan</td><td>Everything in Semaglutide plan, plus dual-action mechanism</td></tr>
-          <tr><td>What to focus on</td><td>Same as Sema — online process, no in-person visit, discreet delivery, provider review</td></tr>
-          <tr><td><span class="tag tr">Never promise</span></td><td>Specific weight loss, that it is "better" for any individual, FDA approval, fewer side effects than Sema</td></tr>
+          <tr><td>Best described as</td><td>The dual-action GLP-1/GIP option</td></tr>
+          <tr><td><span class="tag tr">Never promise</span></td><td>Specific weight loss, that it is "better" for any individual, FDA approval, fewer side effects</td></tr>
           <tr><td><span class="tag tg">Safe phrasing</span></td><td>"Results can vary by person. The provider will review your intake and determine whether treatment and dosage are appropriate for you."</td></tr>
         </table></div>
       </div>
+
       <div class="tab-panel" id="p-nad">
-        <div class="callout blue"><div class="ct">What it is in plain language</div><div class="cb">NAD+ is a wellness supplement popular for energy, recovery, and healthy aging. It sits more in the wellness/supplement category rather than prescription medication. Be extra careful not to make strong health claims about it.</div></div>
+        <div class="callout amber"><div class="ct">Use caution — wellness claims must be moderate</div><div class="cb">NAD+ is a wellness supplement. Not featured on the current website. Availability TBC.</div></div>
         <div class="tw"><table>
           <tr><th>Area</th><th>Details</th></tr>
           <tr><td><span class="tag tg">Support can say</span></td><td>"NAD+ is commonly discussed in the wellness space for cellular health and energy support."</td></tr>
-          <tr><td><span class="tag tr">Support must not say</span></td><td>"This reverses aging." "This cures fatigue." "This fixes your hormones." "This guarantees more energy." "This treats any disease."</td></tr>
+          <tr><td><span class="tag tr">Support must not say</span></td><td>"This reverses aging, cures fatigue, fixes hormones, guarantees energy, or treats any disease."</td></tr>
           <tr><td><span class="tag tg">Safe phrasing</span></td><td>"Customers use this as part of a broader wellness routine, but results can vary and it is not a replacement for medical care."</td></tr>
-          <tr><td>Availability</td><td><span class="tag ta">TBC</span> — not featured on current website</td></tr>
         </table></div>
       </div>
+
       <div class="tab-panel" id="p-vast">
-        <div class="callout amber"><div class="ct">Status: TBC</div><div class="cb">VAST (men's health / ED product) is not featured on the current RIVO website. Details and availability are still TBC. If a customer asks about men's health treatment, use: "Let me check on that and get back to you with the correct information." Escalate to RIVO Admin for guidance.</div></div>
+        <div class="callout amber"><div class="ct">Status: TBC</div><div class="cb">VAST (men's health / ED product) is not featured on the current RIVO website. If a customer asks: "Let me check on that and get back to you with the correct information." Escalate to RIVO Admin.</div></div>
       </div>
     </div>
 
@@ -413,19 +421,19 @@ tr:hover td{background:var(--bg)}
       <h1>Customer Journey</h1>
       <div class="tw"><table>
         <tr><th>Stage</th><th>What Happens</th><th>What They Might Ask</th><th>Your Role</th></tr>
-        <tr><td><strong>Step 1</strong><br>Finds RIVO</td><td>Discovers rivohealth.co through an ad, search, or referral.</td><td>"How does this work?" "How much does it cost?" "Is this legitimate?"</td><td>Answer honestly. Direct to website for plans. Never pressure. Confirm LegitScript verified if they ask about legitimacy.</td></tr>
-        <tr><td><strong>Step 2</strong><br>Completes intake</td><td>Fills out health questionnaire at my.rivohealth.co/intake/weight-loss</td><td>"Why do you need this info?" "Is my info private?" "What happens after?"</td><td>Explain the intake helps the provider assess their situation. Never say "you will be approved."</td></tr>
-        <tr><td><strong>Step 3</strong><br>Payment</td><td>Selects plan and pays. Sema from $149/mo, Tirz from $199/mo.</td><td>"When am I charged?" "What if I am not approved?" "Can I cancel?"</td><td>Confirm pricing. Confirm cancel/pause anytime (per website). Exact process TBC — direct to portal or escalate.</td></tr>
+        <tr><td><strong>Step 1</strong><br>Finds RIVO</td><td>Discovers rivohealth.co through an ad, search, or referral.</td><td>"How does this work?" "How much does it cost?" "Is this legitimate?"</td><td>Answer honestly. Confirm LegitScript verified if asked about legitimacy. Never pressure.</td></tr>
+        <tr><td><strong>Step 2</strong><br>Completes intake</td><td>Fills out health questionnaire at my.rivohealth.co/intake/weight-loss</td><td>"Why do you need this info?" "What happens after?"</td><td>Explain the intake helps the provider assess their situation. Never say "you will be approved."</td></tr>
+        <tr><td><strong>Step 3</strong><br>Payment</td><td>Selects plan and pays. Retatrutide TBC; Sema $149/mo; Tirz $199/mo.</td><td>"When am I charged?" "What if I am not approved?" "Can I cancel?"</td><td>Confirm pricing. Confirm cancel/pause anytime per website. Exact process TBC.</td></tr>
         <tr><td><strong>Step 4</strong><br>Provider review</td><td>A Rimo Health licensed doctor reads the intake and decides if treatment is appropriate.</td><td>"How long does review take?" "Am I going to be approved?"</td><td>Say: "Your intake is reviewed by a licensed provider to determine whether treatment is appropriate." Never say: "The doctor will approve you."</td></tr>
-        <tr><td><strong>Step 5</strong><br>Prescription & fulfillment</td><td>If approved, the provider prescribes. Pharmacy prepares the medication.</td><td>"Has my prescription been sent?" "Which pharmacy?"</td><td>Confirm fulfillment has started. Do not name a specific pharmacy (TBC).</td></tr>
-        <tr><td><strong>Step 6</strong><br>Shipping & delivery</td><td>Medication shipped in plain, discreet packaging.</td><td>"When will it arrive?" "My package arrived warm."</td><td>Confirm discreet delivery. Escalate warm or damaged packages immediately. Timelines TBC.</td></tr>
-        <tr><td><strong>Step 7</strong><br>Renewal & subscription</td><td>Subscription renews. Customer can cancel or pause anytime per website.</td><td>"How do I pause or cancel?" "When will I be charged again?"</td><td>Direct to my.rivohealth.co to manage subscription. Exact cancel process TBC — escalate if they need help.</td></tr>
+        <tr><td><strong>Step 5</strong><br>Prescription & fulfillment</td><td>If approved, provider prescribes. Pharmacy prepares the medication.</td><td>"Has my prescription been sent?" "Which pharmacy?"</td><td>Confirm fulfillment has started. Do not name a specific pharmacy (TBC).</td></tr>
+        <tr><td><strong>Step 6</strong><br>Shipping & delivery</td><td>Medication shipped in plain, discreet packaging.</td><td>"When will it arrive?" "My package arrived warm."</td><td>Confirm discreet delivery. Escalate warm or damaged packages immediately.</td></tr>
+        <tr><td><strong>Step 7</strong><br>Active subscription</td><td>Customer is on treatment. Should complete their prescribed course.</td><td>"When will I be charged again?" "How do I cancel?" "I am not seeing results yet."</td><td>Encourage course completion — most people see results in the second month. Direct to portal for subscription management. Only address renewal if customer brings it up.</td></tr>
       </table></div>
 
       <hr>
       <h2>Safe Wording Until Processes Are Confirmed</h2>
       <div class="script"><div class="slbl">Payment / fulfillment</div>"Once your intake and order are submitted, the provider review and fulfillment process begins. If there are any issues, our team will contact you."</div>
-      <div class="script"><div class="slbl">Cancellation / subscription</div>"You can cancel or pause your plan at any time. The easiest way is through your account at my.rivohealth.co. If you need help, contact us at hello@rivohealth.co or 1 (800) 705-8140."</div>
+      <div class="script"><div class="slbl">Cancellation / subscription</div>"You can cancel or pause your plan at any time. The easiest way is through your account at my.rivohealth.co. If you need help, contact us at hello@rivohealth.co or +1 (888) 923-7597."</div>
       <div class="script"><div class="slbl">Pricing</div>"Semaglutide starts at $149/mo and Tirzepatide starts at $199/mo. The checkout page will show the full price for your selected plan before you commit."</div>
     </div>
 
@@ -437,33 +445,36 @@ tr:hover td{background:var(--bg)}
 
       <div class="acc"><div class="acc-h" onclick="ta(this)">SOP 1 — New Lead / Pre-Purchase Customer <span class="acc-arr">▼</span></div>
       <div class="acc-b"><p><strong>Goal:</strong> Answer questions, build trust, guide toward intake — without pressure.</p><br>
-      <ol class="steps"><li>Find out which treatment they are interested in (Sema or Tirz).</li><li>Find out if they have started the intake form.</li><li>Ask what questions or concerns they have.</li><li>Explain: complete intake at my.rivohealth.co/intake/weight-loss, licensed provider reviews it, if approved medication is delivered discreetly.</li><li>Confirm pricing: Sema from $149/mo, Tirz from $199/mo, shown in full at checkout. Every plan includes provider visits, coaching, SESH app, dietitian, and Fridays.</li><li>Do not pressure. Do not guarantee approval. Do not promise results.</li></ol></div></div>
+      <ol class="steps"><li>Find out which treatment they are interested in.</li><li>Find out if they have started the intake form.</li><li>Ask what questions or concerns they have.</li><li>Explain: complete intake at my.rivohealth.co/intake/weight-loss, licensed provider reviews it, if approved medication is delivered discreetly.</li><li>Confirm pricing is shown in full at checkout. Do not pressure. Do not guarantee approval. Do not promise results.</li></ol></div></div>
 
       <div class="acc"><div class="acc-h" onclick="ta(this)">SOP 2 — Abandoned Form Customer <span class="acc-arr">▼</span></div>
-      <div class="acc-b"><p><strong>Goal:</strong> Help them complete checkout without being pushy.</p><br><p>See Section 7 for the full Lead Recovery Playbook including cadence, scripts, and CRM tags.</p></div></div>
+      <div class="acc-b"><p><strong>Goal:</strong> Help them complete checkout without being pushy. See Section 7 for the full Lead Recovery Playbook.</p></div></div>
 
       <div class="acc"><div class="acc-h" onclick="ta(this)">SOP 3 — Paid Customer Waiting for Approval <span class="acc-arr">▼</span></div>
-      <div class="acc-b"><div class="script"><div class="slbl">Script</div>"Thanks for your order. Your information is currently in the review process. Once the provider review is complete, the next steps will be updated through the system. If anything else is needed, we will contact you."</div><div class="callout red"><div class="ct">Do not say</div><div class="cb">"The doctor will approve you soon." "It should not take long." Anything that implies the outcome is certain.</div></div></div></div>
+      <div class="acc-b"><div class="script"><div class="slbl">Script</div>"Thanks for your order. Your information is currently in the review process. Once the provider review is complete, the next steps will be updated through the system. If anything else is needed, we will contact you."</div><div class="callout red"><div class="ct">Do not say</div><div class="cb">"The doctor will approve you soon." Anything that implies the outcome is certain.</div></div></div></div>
 
       <div class="acc"><div class="acc-h" onclick="ta(this)">SOP 4 — Customer Asking Where Their Order Is <span class="acc-arr">▼</span></div>
-      <div class="acc-b"><p><strong>Collect:</strong> Full name, email, order number (if available), treatment type, date of purchase.</p><br><div class="script"><div class="slbl">Script</div>"I will check the status of your order now. If it is already in fulfillment, we will look for the latest shipping update. If it is still in review, we will confirm whether anything else is needed."</div><p>Escalate to Fulfillment / Pharmacy if order appears stuck after approval.</p></div></div>
+      <div class="acc-b"><p><strong>Collect:</strong> Full name, email, order number, treatment type, date of purchase.</p><br><div class="script"><div class="slbl">Script</div>"I will check the status of your order now. If it is already in fulfillment, we will look for the latest shipping update. If it is still in review, we will confirm whether anything else is needed."</div><p>Escalate to Fulfillment / Pharmacy if order appears stuck after approval.</p></div></div>
 
       <div class="acc"><div class="acc-h" onclick="ta(this)">SOP 5 — Customer Has a Medical Question <span class="acc-arr">▼</span></div>
       <div class="acc-b"><div class="script"><div class="slbl">Standard script</div>"That is a medical question, so I do not want to give you the wrong advice. I will escalate this to the provider team so it can be reviewed properly."</div><div class="script"><div class="slbl">If urgent</div>"If you are experiencing severe symptoms or feel this may be urgent, please seek emergency medical help immediately."</div></div></div>
 
       <div class="acc"><div class="acc-h" onclick="ta(this)">SOP 6 — Customer Asks If the Medication Is FDA-Approved <span class="acc-arr">▼</span></div>
-      <div class="acc-b"><div class="callout red"><div class="ct">Critical compliance SOP</div><div class="cb">This question MUST be answered honestly. RIVO's medications are compounded and NOT FDA-approved. Never tell a customer they are FDA-approved.</div></div><div class="script"><div class="slbl">Approved script</div>"RIVO's medications are produced in FDA-regulated facilities, but as compounded medications they are not FDA-approved in the same way as a brand-name drug. Your provider reviews your information and determines whether the medication is appropriate for you. I can also share our medication safety information page for full details."</div><p style="margin-top:10px">Share: <a class="link" href="https://exclusive.joinfridays.com/medications-safety-information" target="_blank">Medication Safety Information Page</a></p></div></div>
+      <div class="acc-b"><div class="callout red"><div class="ct">Critical compliance SOP</div><div class="cb">RIVO's medications are compounded and NOT FDA-approved. Never tell a customer they are FDA-approved.</div></div><div class="script"><div class="slbl">Approved script</div>"RIVO's medications are produced in FDA-regulated facilities, but as compounded medications they are not FDA-approved in the same way as a brand-name drug. Your provider reviews your information and determines whether the medication is appropriate for you."</div></div></div>
 
       <div class="acc"><div class="acc-h" onclick="ta(this)">SOP 7 — Customer Quotes the 96.8% Success Rate <span class="acc-arr">▼</span></div>
-      <div class="acc-b"><div class="script"><div class="slbl">Approved script</div>"We are proud of the outcomes our members experience overall. That figure reflects fulfillment and delivery performance — not individual clinical outcomes. Results can vary by person, and we cannot guarantee a specific result for any individual. The provider will review your information and determine whether treatment is appropriate for you."</div><p style="margin-top:10px">See <a href="#" onclick="go('s13');return false;" class="link">Section 13, Contradiction 1</a> for more detail.</p></div></div>
+      <div class="acc-b"><div class="script"><div class="slbl">Approved script</div>"We are proud of the outcomes our members experience overall. That figure reflects fulfillment and delivery performance — not individual clinical outcomes. Results can vary by person, and we cannot guarantee a specific result for any individual. The provider will review your information and determine whether treatment is appropriate for you."</div></div></div>
 
       <div class="acc"><div class="acc-h" onclick="ta(this)">SOP 8 — Customer Wants a Refund <span class="acc-arr">▼</span></div>
       <div class="acc-b"><p>Collect: what happened, whether review was completed, whether order was shipped, whether there was a product or delivery issue.</p><br><div class="callout red"><div class="ct">Important</div><div class="cb">Do not promise a refund. Refund policy is TBC. Escalate to RIVO Admin.</div></div></div></div>
 
       <div class="acc"><div class="acc-h" onclick="ta(this)">SOP 9 — Customer Wants to Cancel or Pause <span class="acc-arr">▼</span></div>
-      <div class="acc-b"><p>The website confirms customers can cancel or pause anytime. The exact internal step-by-step process is TBC.</p><br><div class="script"><div class="slbl">Approved script</div>"You can cancel or pause your plan at any time — that is part of what RIVO offers. The easiest way is through your account at my.rivohealth.co. If you need help navigating it, I can escalate this to the right team to walk you through the process."</div></div></div>
+      <div class="acc-b"><div class="script"><div class="slbl">Approved script</div>"You can cancel or pause your plan at any time. The easiest way is through your account at my.rivohealth.co. If you need help navigating it, I can escalate this to the right team to walk you through the process."</div></div></div>
 
-      <div class="acc"><div class="acc-h" onclick="ta(this)">SOP 10 — Customer Complaint <span class="acc-arr">▼</span></div>
+      <div class="acc"><div class="acc-h" onclick="ta(this)">SOP 10 — Active Customer Unhappy with Results <span class="acc-arr">▼</span></div>
+      <div class="acc-b"><p><strong>Goal:</strong> Encourage course completion compliantly. Do not make medical claims. Do not mention renewal.</p><br><div class="script"><div class="slbl">Approved script</div>"I understand that can be frustrating. With treatment plans like this, consistency and completing the prescribed course is really important. Most people find that results start to become more noticeable in the second month. It is also helpful to continue supporting the plan with healthy lifestyle choices where possible. Is there anything specific I can help you with today?"</div><div class="callout red"><div class="ct">Important</div><div class="cb">Do not promise results. Do not tell them to change their dose or medication. Escalate any medical questions to the clinical team.</div></div></div></div>
+
+      <div class="acc"><div class="acc-h" onclick="ta(this)">SOP 11 — Customer Complaint <span class="acc-arr">▼</span></div>
       <div class="acc-b"><p>Stay calm. Collect: name, email, order number, what happened and when, photos if relevant, desired outcome. Escalate to RIVO Admin.</p></div></div>
     </div>
 
@@ -471,19 +482,19 @@ tr:hover td{background:var(--bg)}
     <div class="section" id="s7">
       <div class="stag">Section 7</div>
       <h1>Lead Recovery Playbook</h1>
-      <div class="callout blue"><div class="ct">What is a lead recovery situation?</div><div class="cb">A customer completed the intake form but did not pay. They are a warm lead. Find out what stopped them, answer their questions, and help them feel confident enough to complete checkout.<br><br>Do not pressure. Do not make medical promises. Do not say they are approved.</div></div>
+      <div class="callout blue"><div class="ct">What is a lead recovery situation?</div><div class="cb">A customer completed the intake form but did not pay. They are a warm lead. Find out what stopped them, answer their questions, and help them feel confident enough to complete checkout. Do not pressure. Do not make medical promises. Do not say they are approved.</div></div>
 
       <h2>Why Customers Stop at Checkout</h2>
       <div class="tw"><table>
         <tr><th>Reason</th><th>What It Means</th><th>How to Approach</th></tr>
-        <tr><td>Price concern</td><td>Saw $149 or $199/mo and hesitated.</td><td>Explain what is included — provider visits, coaching, SESH, dietitian, Fridays. Confirm checkout shows full pricing.</td></tr>
-        <tr><td>FDA / compounded concern</td><td>Worried the medication is not FDA-approved.</td><td>Use SOP 6. Be honest and compliant. Share the medication safety info page.</td></tr>
-        <tr><td>Safety concern</td><td>Worried about the medication generally.</td><td>Reassure them a licensed provider reviews everything. Escalate medical safety questions.</td></tr>
+        <tr><td>Price concern</td><td>Saw pricing and hesitated.</td><td>Acknowledge. Explain what is included — provider visits, coaching, dietitian. Confirm checkout shows full pricing.</td></tr>
+        <tr><td>FDA / compounded concern</td><td>Worried the medication is not FDA-approved.</td><td>Use SOP 6. Be honest and compliant.</td></tr>
+        <tr><td>Safety concern</td><td>Worried about the medication generally.</td><td>Reassure them a licensed provider reviews everything. Escalate medical questions.</td></tr>
         <tr><td>Approval confusion</td><td>Not sure if payment means they are approved.</td><td>Clarify: the provider reviews the intake after payment and decides if treatment is appropriate.</td></tr>
-        <tr><td>Trust concern</td><td>Comparing RIVO to Hims, Ro, or others.</td><td>Focus on RIVO's strengths: full support included, cancel anytime, LegitScript verified, licensed providers. Do not criticize competitors.</td></tr>
+        <tr><td>Trust concern</td><td>Comparing RIVO to competitors.</td><td>Focus on RIVO's strengths: licensed providers, LegitScript verified, cancel anytime. Do not criticize competitors.</td></tr>
         <tr><td>Privacy concern</td><td>Worried about delivery or data safety.</td><td>Confirm delivery is completely discreet — plain packaging, no branding.</td></tr>
         <tr><td>Technical issue</td><td>Payment page did not work.</td><td>Troubleshoot or escalate to Tech / Platform.</td></tr>
-        <tr><td>Timing</td><td>Wants to think or wait until payday.</td><td>Be understanding. Set a gentle follow-up. Do not push.</td></tr>
+        <tr><td>Timing</td><td>Wants to wait until payday.</td><td>Be understanding. Set a gentle follow-up.</td></tr>
       </table></div>
 
       <h2>Outreach Cadence</h2>
@@ -498,21 +509,21 @@ tr:hover td{background:var(--bg)}
         <tr><td><strong>Day 4</strong></td><td>SMS / WhatsApp</td><td>Soft final check-in. No pressure.</td></tr>
         <tr><td><strong>Day 7</strong></td><td>Email</td><td>Final close-the-loop message.</td></tr>
       </table></div>
-      <div class="callout red"><div class="ct">Opt-out rule</div><div class="cb">If the customer says stop, unsubscribe, do not call, or remove me — stop all outreach immediately and update their record. This is a legal requirement.</div></div>
+      <div class="callout red"><div class="ct">Opt-out rule</div><div class="cb">If the customer says stop, unsubscribe, do not call, or remove me — stop all outreach immediately and update the CRM.</div></div>
 
-      <h2>CRM / Ticket Tracker Status Tags</h2>
+      <h2>CRM Status Tags</h2>
       <div class="tw"><table>
         <tr><th>Tag</th><th>Meaning</th><th>Next Action</th></tr>
         <tr><td><span class="tag tb">New form complete</span></td><td>Finished intake, not paid.</td><td>Contact within 5–15 minutes.</td></tr>
         <tr><td><span class="tag tgr">Contacted once</span></td><td>First contact made.</td><td>Schedule next per cadence.</td></tr>
         <tr><td><span class="tag ta">Question pending</span></td><td>Customer replied with a question.</td><td>Answer if non-medical. Escalate if clinical or FDA-related.</td></tr>
-        <tr><td><span class="tag ta">Price objection</span></td><td>Price is a concern.</td><td>Explain full plan inclusions. Direct to checkout.</td></tr>
+        <tr><td><span class="tag ta">Price objection</span></td><td>Price is a concern.</td><td>Explain inclusions. Direct to checkout.</td></tr>
         <tr><td><span class="tag ta">FDA / compounded question</span></td><td>Asked about FDA approval.</td><td>Use SOP 6. Escalate if they want more medical detail.</td></tr>
         <tr><td><span class="tag tr">Medical escalation</span></td><td>Asked a clinical question.</td><td>Route to clinical team immediately.</td></tr>
         <tr><td><span class="tag tr">Technical checkout issue</span></td><td>Payment did not work.</td><td>Troubleshoot or escalate to tech.</td></tr>
-        <tr><td><span class="tag tgr">Not ready</span></td><td>Wants to wait or think.</td><td>Set follow-up reminder.</td></tr>
+        <tr><td><span class="tag tgr">Not ready</span></td><td>Wants to wait.</td><td>Set follow-up reminder.</td></tr>
         <tr><td><span class="tag tg">Converted</span></td><td>Completed checkout and paid.</td><td>Move to paid customer workflow.</td></tr>
-        <tr><td><span class="tag tr">Opted out</span></td><td>Asked not to be contacted.</td><td>Stop all outreach. Update record immediately.</td></tr>
+        <tr><td><span class="tag tr">Opted out</span></td><td>Asked not to be contacted.</td><td>Stop all outreach. Update CRM immediately.</td></tr>
       </table></div>
 
       <h2>Follow-Up Call Steps</h2>
@@ -523,7 +534,7 @@ tr:hover td{background:var(--bg)}
         <li>Listen: price, FDA concern, safety, approval confusion, trust, technical, or timing?</li>
         <li>Answer only non-medical questions using approved scripts.</li>
         <li>Escalate medical or FDA questions immediately.</li>
-        <li>Re-explain the RIVO process simply (intake → provider review → discreet delivery).</li>
+        <li>Re-explain the RIVO process simply.</li>
         <li>Ask if they would like to complete checkout now.</li>
         <li>Log outcome in CRM / Google Sheet with correct tag and notes.</li>
       </ol>
@@ -533,12 +544,11 @@ tr:hover td{background:var(--bg)}
     <div class="section" id="s8">
       <div class="stag">Section 8</div>
       <h1>Escalation Rules</h1>
-      <p class="sdesc">Escalating is the correct action when something is outside your scope. It is not a failure.</p>
       <div class="tw"><table>
         <tr><th>Route</th><th>Use This When...</th></tr>
         <tr><td><span class="tag tr">Provider / Clinical (Rimo Health)</span></td><td>Customer asks anything medical: side effects, dosing, drug interactions, whether medication is safe for their condition, pregnancy or breastfeeding, existing health conditions, or anything urgent. Also for detailed compounded medication safety questions.</td></tr>
         <tr><td><span class="tag ta">Fulfillment / Pharmacy</span></td><td>Shipment delayed, no tracking, package arrived damaged, package arrived warm (critical for injectables), wrong item, missing item, or prescription stuck after approval.</td></tr>
-        <tr><td><span class="tag tb">RIVO Admin</span></td><td>Refund request, chargeback (bank reversed payment), very angry customer, legal or compliance threat, influencer or media concern, VIP customer, or repeated failed resolution.</td></tr>
+        <tr><td><span class="tag tb">RIVO Admin</span></td><td>Refund request, chargeback, very angry customer, legal or compliance threat, influencer or media concern, VIP customer, or repeated failed resolution.</td></tr>
         <tr><td><span class="tag tgr">Tech / Platform</span></td><td>Cannot log in to portal, payment error, intake form not saving, duplicate account, cannot upload documents, not receiving RIVO emails or SMS.</td></tr>
         <tr><td><span class="tag tgr">Billing / Payment</span></td><td>Payment declined, duplicate charge concern, card issue, pricing question, subscription billing question.</td></tr>
       </table></div>
@@ -548,6 +558,8 @@ tr:hover td{background:var(--bg)}
     <div class="section" id="s9">
       <div class="stag">Section 9</div>
       <h1>Scripts & Response Templates</h1>
+      <p class="sdesc">All scripts sourced from original RIVO support documents. Use as written.</p>
+
       <div class="tabs">
         <div class="tab active" onclick="st(this,'sc-call')">Call Scripts</div>
         <div class="tab" onclick="st(this,'sc-sms')">SMS / WhatsApp</div>
@@ -556,50 +568,71 @@ tr:hover td{background:var(--bg)}
       </div>
 
       <div class="tab-panel active" id="sc-call">
-        <h3>Standard Call Handling</h3>
+        <h3>A. Call Handling Structure</h3>
+        <p style="font-size:12px;font-family:sans-serif;color:var(--hint);margin-bottom:10px">Source: Support Onboarding Pack — Section 10</p>
         <div class="tw"><table>
-          <tr><th>Stage</th><th>What to Say</th></tr>
+          <tr><th>Stage</th><th>Suggested Wording</th></tr>
           <tr><td>Opening</td><td>"Hi, this is RIVO Health. I am just calling to help with your online treatment request. Is now a good time?"</td></tr>
-          <tr><td>Confirm identity</td><td>"Can I confirm your full name and email address?"</td></tr>
-          <tr><td>Find out why</td><td>"I can see you were interested in [Semaglutide / Tirzepatide]. What questions can I help answer?"</td></tr>
-          <tr><td>Explain process</td><td>"The process is entirely online. You complete the intake, a licensed provider reviews your information, and if approved, your medication is delivered discreetly to your door. No in-person doctor visit is needed."</td></tr>
-          <tr><td>Price question</td><td>"Semaglutide starts at $149/mo and Tirzepatide from $199/mo. Every plan includes provider visits, coaching, the SESH fitness app, a dietitian, and Fridays membership. The checkout page shows the full price before you commit."</td></tr>
-          <tr><td>FDA / compounded question</td><td>"The medications are produced in FDA-regulated facilities, but as compounded medications they are not FDA-approved in the same way as brand-name drugs. Your provider reviews whether the medication is appropriate for you."</td></tr>
-          <tr><td>Approval question</td><td>"Approval is not guaranteed. The licensed provider reviews your intake and determines whether treatment is appropriate."</td></tr>
-          <tr><td>Cancellation question</td><td>"You can cancel or pause at any time through your account at my.rivohealth.co."</td></tr>
-          <tr><td>Close</td><td>"Would you like me to help you get started with the intake now at my.rivohealth.co/intake/weight-loss?"</td></tr>
+          <tr><td>Identify customer</td><td>"Can I confirm your full name and email address?"</td></tr>
+          <tr><td>Understand reason</td><td>"I can see you were interested in [treatment]. What questions can I help answer?"</td></tr>
+          <tr><td>Explain simply</td><td>"The process is online. You complete the intake, a licensed provider reviews it, and if approved, the treatment is delivered discreetly to your door."</td></tr>
+          <tr><td>Handle price objection</td><td>"I understand. The goal is to make the process convenient, private, and supported from home. The checkout page will show the full pricing before you complete the order."</td></tr>
+          <tr><td>Handle safety objection</td><td>"That is exactly why the provider review is part of the process. They will review your information before treatment is approved."</td></tr>
+          <tr><td>Handle embarrassment objection</td><td>"Completely understandable. A lot of customers prefer the online process because it is private and discreet."</td></tr>
+          <tr><td>Close</td><td>"Would you like me to help you continue with the intake now?"</td></tr>
         </table></div>
 
-        <h3>Follow-Up Call Scripts</h3>
-        <div class="script"><div class="slbl">Abandoned form</div>"Hi, this is RIVO Health. I saw you started the online intake but did not finish it. The process is straightforward — you complete the intake online, a licensed provider reviews your information, and if approved, your medication is delivered discreetly to your door. Was there anything that made you pause?"</div>
-        <div class="script"><div class="slbl">3-week check-in (paying customers)</div>"Hi, this is RIVO Health. I am just checking in before your next renewal. With treatment plans like this, consistency is important and results can vary by person. Is there anything you would like us to help with before your next order?"</div>
-        <div class="callout red"><div class="ct">Reminder</div><div class="cb">Never say "you should be seeing results by now." Always say results vary by person.</div></div>
-        <div class="script"><div class="slbl">Renewal reminder</div>"Hi, this is RIVO Health. Your next renewal is coming up soon. I just wanted to check if you had any questions or needed any support before the next cycle."</div>
-        <div class="script"><div class="slbl">Voicemail</div>"Hi [First Name], this is [Your Name] from RIVO Health. I am calling because you completed the online form but did not finish checkout. If you have questions or need help completing the final step, you can reply to our message or visit my.rivohealth.co when you are ready. Thank you."</div>
+        <h3>B. Abandoned Form Call</h3>
+        <p style="font-size:12px;font-family:sans-serif;color:var(--hint);margin-bottom:10px">Source: Support Onboarding Pack — Section 11</p>
+        <div class="script"><div class="slbl">Full script</div>"Hi, this is RIVO Health. I saw you started the online intake but did not finish it, so I just wanted to check if you had any questions."<br><br>"The process is pretty simple. You complete the intake online, a licensed provider reviews your information, and if approved, your treatment is delivered discreetly to your door."<br><br>"Was there anything that made you pause before completing it?"</div>
+
+        <h3>C. Lead Recovery Call Script</h3>
+        <p style="font-size:12px;font-family:sans-serif;color:var(--hint);margin-bottom:10px">Source: Lead Recovery SOP — Section 9</p>
+        <div class="script"><div class="slbl">Opening</div>"Hi [First Name], this is [Your Name] from RIVO Health. You recently completed the online form but did not finish checkout, so I am just calling to see if you had any questions or if anything stopped you from completing the process."</div>
+        <div class="script"><div class="slbl">If they are busy</div>"No problem at all. I will keep it brief. You are most of the way through the process. I just wanted to check whether it was pricing, the provider review, delivery, or a checkout issue that made you pause."</div>
+        <div class="script"><div class="slbl">If they ask how it works</div>"The process is simple. You complete the online intake, a licensed provider reviews your information, and if treatment is approved, the order is processed and delivered discreetly to your door. No in-person doctor visit is required."</div>
+        <div class="script"><div class="slbl">If they ask about FDA approval</div>"The medications are produced in FDA-regulated facilities, but as compounded medications they are not FDA-approved in the same way as brand-name drugs. Your provider will review your information and determine whether the medication is appropriate for you."</div>
+        <div class="script"><div class="slbl">If they are ready to continue</div>"Perfect. You can go back to checkout and complete the final step. Once that is done, the review and fulfillment process can move forward. If anything on the checkout page is unclear, I am happy to help explain the non-medical parts."</div>
+        <div class="script"><div class="slbl">Close</div>"Before I let you go, is there anything else you would like to understand about pricing, the provider review, delivery, or the next steps?"</div>
+
+        <h3>D. Active Customer Check-In Script</h3>
+        <p style="font-size:12px;font-family:sans-serif;color:var(--hint);margin-bottom:10px">Source: Support Onboarding Pack — Section 11 (updated per client feedback)</p>
+        <div class="callout amber"><div class="ct">Important — Updated Script</div><div class="cb">The original check-in script mentioned upcoming renewals. This has been removed — proactively mentioning renewal may prompt the customer to cancel. The focus is now on course completion and results in the second month.</div></div>
+        <div class="script"><div class="slbl">Active customer check-in</div>"Hi, this is RIVO Health. I am just checking in to see how everything is going and whether you have any questions."<br><br>"With treatment plans like this, consistency and completing the prescribed course is really important. Most people find that results start to become more noticeable in the second month."<br><br>"It is also helpful to continue supporting the plan with healthier lifestyle choices where possible."<br><br>"Is there anything we can help you with to keep on track?"</div>
+        <div class="callout red"><div class="ct">Reminder</div><div class="cb">Do not promise results. Always say results vary. Do not mention upcoming renewals unprompted.</div></div>
+
+        <h3>E. Voicemail Script</h3>
+        <p style="font-size:12px;font-family:sans-serif;color:var(--hint);margin-bottom:10px">Source: Lead Recovery SOP — Section 10</p>
+        <div class="script"><div class="slbl">Voicemail</div>"Hi [First Name], this is [Your Name] from RIVO Health. I am calling because you completed the online form but did not finish checkout. I just wanted to see if you had any questions or needed help completing the final step. You can reply to our message or visit my.rivohealth.co when you are ready. Thank you."</div>
+        <div class="callout amber"><div class="ct">Privacy note</div><div class="cb">Do not mention the specific treatment type in a voicemail unless confirmed it is approved. Keep voicemails general and discreet.</div></div>
       </div>
 
       <div class="tab-panel" id="sc-sms">
-        <div class="script"><div class="slbl">Template A — Help-first</div>Hi [First Name], this is RIVO Health. I saw you completed the online form but did not finish checkout. Just checking if you had any questions about the process, pricing, provider review, or discreet delivery before continuing.</div>
-        <div class="script"><div class="slbl">Template B — Pricing clarity</div>Hi [First Name], this is RIVO Health. Semaglutide starts at $149/mo and Tirzepatide from $199/mo — both include provider visits, coaching, and the SESH app. Did pricing or the process stop you at checkout?</div>
+        <p style="font-size:12px;font-family:sans-serif;color:var(--hint);margin-bottom:10px">Source: Lead Recovery SOP — Section 8</p>
+        <div class="script"><div class="slbl">Template A — Help-first approach</div>Hi [First Name], this is RIVO Health. I saw you completed the online form but did not finish checkout. Just checking if you had any questions about the process, pricing, provider review, or discreet delivery before continuing.</div>
+        <div class="script"><div class="slbl">Template B — Privacy focus</div>Hi [First Name], this is RIVO Health. You are almost finished with the online process. No in-person doctor visit is required, and delivery is completely discreet if treatment is approved. Did anything stop you at checkout?</div>
         <div class="script"><div class="slbl">Template C — Short and simple</div>Hi [First Name], RIVO Health here. You completed your form but checkout is still incomplete. Want me to help answer any questions before you finish?</div>
-        <div class="script"><div class="slbl">Template D — Technical issue</div>Hi [First Name], this is RIVO Health. I noticed your form was completed but checkout was not finished. If the page or payment gave you any trouble, reply here and I can help route it to the right team.</div>
+        <div class="script"><div class="slbl">Template D — If there was a technical issue</div>Hi [First Name], this is RIVO Health. I noticed your form was completed but checkout was not finished. If the page or payment gave you any trouble, reply here and I can help route it to the right team.</div>
       </div>
 
       <div class="tab-panel" id="sc-email">
-        <div class="script"><div class="slbl">Email 1 — Same-day checkout recovery | Subject: You are almost finished with RIVO</div>Hi [First Name],<br><br>You completed your online form, but checkout was not finished.<br><br>Semaglutide starts at $149/mo. Tirzepatide starts at $199/mo. Both plans include unlimited provider visits, nutrition and mental health coaching, the SESH fitness app, a 1-on-1 dietitian, and Fridays membership.<br><br>The next step is simple — complete checkout and your information moves into the review process. A licensed provider reviews your intake and determines whether treatment is appropriate. If approved, your medication is delivered discreetly to your door. No in-person doctor visit required.<br><br>If something made you pause, reply here and we can help.<br><br>RIVO Health Support<br>hello@rivohealth.co | 1 (800) 705-8140</div>
-        <div class="script"><div class="slbl">Email 2 — FAQ reassurance | Subject: Questions before you finish?</div>Hi [First Name],<br><br>A few common questions before you finish:<br><br>Do I need an in-person doctor visit? No. The process is handled entirely online.<br><br>Am I guaranteed to be approved? No. Treatment is subject to provider review.<br><br>Is delivery discreet? Yes. Plain, unmarked packaging.<br><br>Is the medication FDA-approved? The medications are produced in FDA-regulated facilities, but as compounded medications they are not FDA-approved. Your provider determines whether they are appropriate for you.<br><br>Can I cancel? Yes, anytime through my.rivohealth.co.<br><br>RIVO Health Support<br>hello@rivohealth.co | 1 (800) 705-8140</div>
-        <div class="script"><div class="slbl">Email 3 — Soft final follow-up | Subject: Should we keep your RIVO request open?</div>Hi [First Name],<br><br>Just one final check-in. You completed your RIVO form but did not finish checkout.<br><br>If you would like to continue, visit my.rivohealth.co/intake/weight-loss to complete the final step. If now is not the right time, that is completely fine.<br><br>RIVO Health Support<br>hello@rivohealth.co | 1 (800) 705-8140</div>
+        <p style="font-size:12px;font-family:sans-serif;color:var(--hint);margin-bottom:10px">Source: Lead Recovery SOP — Section 11</p>
+        <div class="script"><div class="slbl">Email 1 — Same-day checkout recovery | Subject: You are almost finished with RIVO</div>Hi [First Name],<br><br>You completed your online form, but checkout was not finished.<br><br>The next step is simple — complete checkout and your information moves into the review process. A licensed provider reviews your intake and determines whether treatment is appropriate. If approved, your medication is processed and delivered discreetly to your door. No in-person doctor visit required.<br><br>If something made you pause — pricing, the provider review, a question about the medication, or a checkout issue — reply to this email and we can help.<br><br>RIVO Health Support<br>hello@rivohealth.co | +1 (888) 923-7597</div>
+        <div class="script"><div class="slbl">Email 2 — FAQ reassurance | Subject: Questions before you finish?</div>Hi [First Name],<br><br>A few common questions before you finish:<br><br>Do I need an in-person doctor visit? No. The process is handled entirely online.<br><br>Am I guaranteed to be approved? No. Treatment is subject to provider review.<br><br>Is delivery discreet? Yes. Plain, unmarked packaging.<br><br>Is the medication FDA-approved? The medications are produced in FDA-regulated facilities, but as compounded medications they are not FDA-approved. Your provider determines whether they are appropriate for you.<br><br>Can I cancel? Yes, at any time through my.rivohealth.co.<br><br>RIVO Health Support<br>hello@rivohealth.co | +1 (888) 923-7597</div>
+        <div class="script"><div class="slbl">Email 3 — Soft final follow-up | Subject: Should we keep your RIVO request open?</div>Hi [First Name],<br><br>Just one final check-in. You completed your RIVO form but did not finish checkout.<br><br>If you would like to continue, visit my.rivohealth.co/intake/weight-loss to complete the final step. If now is not the right time, that is completely fine.<br><br>RIVO Health Support<br>hello@rivohealth.co | +1 (888) 923-7597</div>
       </div>
 
       <div class="tab-panel" id="sc-resp">
+        <p style="font-size:12px;font-family:sans-serif;color:var(--hint);margin-bottom:10px">Source: Support Onboarding Pack — Section 12</p>
         <div class="tw"><table>
           <tr><th>Situation</th><th>What to Say</th></tr>
-          <tr><td>How does RIVO work?</td><td>"You complete the intake at my.rivohealth.co, a licensed provider reviews your information, and if approved, your medication is processed and delivered discreetly to your door."</td></tr>
-          <tr><td>How much does it cost?</td><td>"Semaglutide starts at $149/mo and Tirzepatide starts at $199/mo. Both include provider visits, coaching, SESH app, and Fridays membership. The checkout page shows the full price before you commit."</td></tr>
+          <tr><td>How does RIVO work?</td><td>"You complete your intake at my.rivohealth.co, a licensed provider reviews your information, and if approved, your treatment is processed and delivered discreetly to your door."</td></tr>
+          <tr><td>How much does it cost?</td><td>"Semaglutide starts at $149/mo and Tirzepatide starts at $199/mo. The checkout page shows the full price before you commit."</td></tr>
           <tr><td>Am I guaranteed to be approved?</td><td>"Approval is not guaranteed. The provider will review your intake and decide whether treatment is appropriate for you."</td></tr>
           <tr><td>Is the medication FDA-approved?</td><td>"The medications are produced in FDA-regulated facilities, but as compounded medications they are not FDA-approved in the same way as brand-name drugs. Your provider determines whether the medication is appropriate for you."</td></tr>
           <tr><td>Is delivery discreet?</td><td>"Yes. RIVO delivers in completely plain, unmarked packaging — nothing on the outside indicates what is inside."</td></tr>
-          <tr><td>Can I cancel or pause?</td><td>"Yes, at any time through your account at my.rivohealth.co or by contacting us at hello@rivohealth.co or 1 (800) 705-8140."</td></tr>
+          <tr><td>Can I cancel or pause?</td><td>"Yes, at any time through your account at my.rivohealth.co or by contacting us at hello@rivohealth.co or +1 (888) 923-7597."</td></tr>
+          <tr><td>I am not seeing results yet.</td><td>"With treatment plans like this, consistency is really important. Most people find results become more noticeable in the second month. Completing the prescribed course as directed is key."</td></tr>
           <tr><td>Medical question</td><td>"That is a medical question, so it needs to be reviewed by the provider. I will help escalate this to the right team."</td></tr>
           <tr><td>Refund question</td><td>"I understand. Let me check your order status and the applicable policy before confirming the available options."</td></tr>
           <tr><td>Complaint</td><td>"I am sorry to hear that. Let me collect the details so I can escalate this properly and help get it resolved."</td></tr>
@@ -613,17 +646,17 @@ tr:hover td{background:var(--bg)}
       <h1>Objection Handling</h1>
       <div class="tw"><table>
         <tr><th>What the Customer Says</th><th>What to Say</th></tr>
-        <tr><td>"It is too expensive."</td><td>"I understand. Semaglutide starts at $149/mo and Tirzepatide from $199/mo. Both include provider visits, coaching, the SESH app, a dietitian, and Fridays — all included. The checkout page shows the full price before you commit."</td></tr>
+        <tr><td>"It is too expensive."</td><td>"I understand. The checkout page will show the full current price before you commit to anything. The goal is to make this process convenient, private, and well-supported from home."</td></tr>
         <tr><td>"I need to think about it."</td><td>"Completely understandable. Is it mainly pricing, safety, the provider review, delivery, or the subscription terms that you are thinking through?"</td></tr>
-        <tr><td>"Is it FDA-approved?"</td><td>"The medications are produced in FDA-regulated facilities, but as compounded medications they are not FDA-approved in the same way as brand-name drugs. Your provider reviews whether the medication is appropriate for you. I can share our medication safety information page as well."</td></tr>
-        <tr><td>"Am I guaranteed to be approved?"</td><td>"Approval is not guaranteed. A licensed provider reviews your intake and determines whether treatment is appropriate for you."</td></tr>
+        <tr><td>"Is it FDA-approved?"</td><td>"The medications are produced in FDA-regulated facilities, but as compounded medications they are not FDA-approved in the same way as brand-name drugs. Your provider reviews whether the medication is appropriate for you."</td></tr>
+        <tr><td>"Am I guaranteed to get approved?"</td><td>"Approval is not guaranteed. A licensed provider reviews your intake and determines whether treatment is appropriate for you."</td></tr>
         <tr><td>"Will it actually work?"</td><td>"Results vary from person to person, so we cannot guarantee a specific outcome. The provider review helps determine whether treatment is appropriate for your situation."</td></tr>
         <tr><td>"The website says 96.8% success rate."</td><td>"We are proud of our members' outcomes overall. That figure reflects fulfillment and delivery performance — not individual clinical outcomes. Results can vary by person and we cannot guarantee a specific result for any individual."</td></tr>
-        <tr><td>"Does Tirzepatide have fewer side effects?"</td><td>"That is a medical comparison question I cannot answer. The licensed provider will review your information and determine which treatment is appropriate for you. I can share our medication safety information page as well."</td></tr>
+        <tr><td>"Does Tirzepatide have fewer side effects?"</td><td>"That is a medical comparison question I cannot answer. The licensed provider will review your information and determine which treatment is appropriate for you."</td></tr>
         <tr><td>"Is delivery really discreet?"</td><td>"Yes. RIVO delivers in completely plain, unmarked packaging — nothing on the outside indicates what is inside."</td></tr>
         <tr><td>"Can I cancel?"</td><td>"Yes, you can cancel or pause at any time through your account at my.rivohealth.co."</td></tr>
         <tr><td>"The checkout page was not working."</td><td>"Thank you for letting me know. I can help troubleshoot or escalate this to the right team."</td></tr>
-        <tr><td>"What is Fridays?" or "I signed up for RIVO not Fridays."</td><td>"Fridays is a wellness membership included with your RIVO plan at no additional cost. You signed up with RIVO Health — Fridays is simply one of the benefits included in your plan."</td></tr>
+        <tr><td>"I am not seeing results yet."</td><td>"With treatment plans like this, consistency is really important. Most people find that results start to become more noticeable in the second month. Completing the prescribed course as directed is key. Is there anything we can help you with to keep on track?"</td></tr>
       </table></div>
     </div>
 
@@ -645,7 +678,8 @@ tr:hover td{background:var(--bg)}
           <li>"We will get this escalated properly."</li>
           <li>"The provider will be the right person to review that."</li>
           <li>"Completely understandable. A lot of customers feel the same way."</li>
-          <li>"The medications are produced in FDA-regulated facilities. Your provider will determine whether they are appropriate for you." (for FDA questions)</li>
+          <li>"Consistency and completing the course is really important with treatment plans like this."</li>
+          <li>"Most people find results start to become more noticeable in the second month."</li>
         </ul>
       </div>
       <div class="tab-panel" id="t-bad">
@@ -658,7 +692,7 @@ tr:hover td{background:var(--bg)}
           <li>"96.8% of people succeed so you probably will too."</li>
           <li>"Tirzepatide has fewer side effects than Semaglutide." ← medical claim</li>
           <li>"This is better than seeing a doctor."</li>
-          <li>"This cures / fixes / treats everything."</li>
+          <li>"Your renewal is coming up soon." ← may prompt cancellation</li>
         </ul>
       </div>
       <div class="tab-panel" id="t-qa">
@@ -668,7 +702,8 @@ tr:hover td{background:var(--bg)}
           <tr><td>Tone</td><td>Was the agent calm, helpful, discreet, and non-pushy?</td></tr>
           <tr><td>Compliance</td><td>Did the agent avoid guarantees, medical advice, and approval promises?</td></tr>
           <tr><td>FDA handling</td><td>Did the agent correctly explain the compounded medication status when asked?</td></tr>
-          <tr><td>Success rate handling</td><td>Did the agent avoid using the 96.8% figure as a personal guarantee?</td></tr>
+          <tr><td>Results messaging</td><td>Did the agent focus on course completion rather than prompting renewal concerns?</td></tr>
+          <tr><td>Renewal mentions</td><td>Did the agent avoid proactively mentioning upcoming renewals?</td></tr>
           <tr><td>Clarity</td><td>Did the agent explain the next step clearly?</td></tr>
           <tr><td>Discovery</td><td>Did the agent find out why the customer stopped or what they needed?</td></tr>
           <tr><td>Escalation</td><td>Were medical and technical issues passed to the right team?</td></tr>
@@ -696,27 +731,27 @@ tr:hover td{background:var(--bg)}
     <div class="section" id="s12">
       <div class="stag">Section 12</div>
       <h1>TBC / Pending Information</h1>
-      <div class="callout red"><div class="ct">Rule</div><div class="cb">Do not tell a customer something that has not been confirmed. Use the workaround and escalate if needed. Making up or guessing information is a compliance violation.</div></div>
+      <div class="callout red"><div class="ct">Rule</div><div class="cb">Do not tell a customer something that has not been confirmed. Use the workaround and escalate if needed.</div></div>
       <div class="tw"><table>
         <tr><th>#</th><th>What Is Pending</th><th>Status</th><th>What to Do Right Now</th></tr>
-        <tr><td>1</td><td>Exact annual / multi-month pricing</td><td><span class="tag ta">TBC</span></td><td>Direct to checkout page for full pricing. Monthly: Sema $149/mo, Tirz $199/mo confirmed.</td></tr>
-        <tr><td>2</td><td>Exact subscription billing cycle</td><td><span class="tag ta">TBC</span></td><td>"Your subscription details and renewal date can be reviewed through your account at my.rivohealth.co or by contacting support."</td></tr>
-        <tr><td>3</td><td>Refund policy</td><td><span class="tag ta">TBC</span></td><td>"Let me check your order status and the applicable policy before confirming the available options." Escalate to RIVO Admin. Never promise a refund.</td></tr>
-        <tr><td>4</td><td>Exact cancellation step-by-step process</td><td><span class="tag ta">TBC</span></td><td>Website confirms cancel/pause anytime. Direct to my.rivohealth.co. Escalate if they need help navigating.</td></tr>
-        <tr><td>5</td><td>Provider review timeline</td><td><span class="tag ta">TBC</span></td><td>"Provider review and fulfillment timelines depend on the treatment and the approval process. We will keep you updated."</td></tr>
-        <tr><td>6</td><td>Pharmacy / fulfillment partner name</td><td><span class="tag ta">TBC</span></td><td>Do not name a specific pharmacy. "Once approved, your prescription moves into fulfillment. You will receive updates as the order progresses."</td></tr>
-        <tr><td>7</td><td>Shipping providers</td><td><span class="tag ta">TBC</span></td><td>Do not name a specific shipping company. "Delivery is handled discreetly. You will receive shipping updates once your order is processed."</td></tr>
-        <tr><td>8</td><td>Delivery timelines</td><td><span class="tag ta">TBC</span></td><td>Do not give a specific number of days. "Delivery timelines depend on the fulfillment process. We will keep you updated."</td></tr>
-        <tr><td>9</td><td>Cold-chain process for injectables</td><td><span class="tag ta">TBC</span></td><td>Do not explain cold-chain details. If a customer reports a warm package, escalate to Fulfillment / Pharmacy immediately.</td></tr>
-        <tr><td>10</td><td>Zendesk URL</td><td><span class="tag ta">TBC</span></td><td>[Add when confirmed]</td></tr>
-        <tr><td>11</td><td>Zendesk login credentials</td><td><span class="tag ta">TBC</span></td><td>[Add when confirmed]</td></tr>
-        <tr><td>12</td><td>Ticket Tracker (Google Sheet)</td><td><span class="tag ta">TBC</span></td><td>[Add Google Sheet link when ready]</td></tr>
-        <tr><td>13</td><td>Escalation contacts (specific names)</td><td><span class="tag ta">TBC</span></td><td>Use the escalation routes in Section 8 until specific contacts are confirmed.</td></tr>
-        <tr><td>14</td><td>Failed payment process</td><td><span class="tag ta">TBC</span></td><td>"It looks like there may have been an issue with your payment. Let me escalate this to the right team." Escalate to Tech / Platform or Billing.</td></tr>
-        <tr><td>15</td><td>Chargeback handling process</td><td><span class="tag ta">TBC</span></td><td>Escalate to RIVO Admin immediately. Do not handle yourself.</td></tr>
-        <tr><td>16</td><td>NAD+ / VAST availability and pricing</td><td><span class="tag ta">TBC</span></td><td>"That is something I would need to confirm the details on. Let me check and get back to you." Escalate to RIVO Admin.</td></tr>
-        <tr><td>17</td><td>Approved medical FAQ wording</td><td><span class="tag ta">TBC</span></td><td>Use the safe default: "That is a medical question. I will escalate this to the provider team so it can be reviewed properly."</td></tr>
-        <tr><td>18</td><td>Internal admin access and CRM setup</td><td><span class="tag ta">TBC</span></td><td>Log interactions manually in the Google Sheet until CRM / Zendesk is set up.</td></tr>
+        <tr><td>1</td><td>Retatrutide pricing</td><td><span class="tag ta">TBC</span></td><td>"Pricing depends on the treatment plan selected. The checkout page will show the current price before you complete your order."</td></tr>
+        <tr><td>2</td><td>Retatrutide format (oral / injectable)</td><td><span class="tag ta">TBC</span></td><td>Refer to as "our most advanced GLP-1 option." Do not confirm specific format.</td></tr>
+        <tr><td>3</td><td>Exact annual / multi-month pricing</td><td><span class="tag ta">TBC</span></td><td>Direct to checkout page. Monthly: Sema $149/mo, Tirz $199/mo confirmed.</td></tr>
+        <tr><td>4</td><td>Subscription billing cycle details</td><td><span class="tag ta">TBC</span></td><td>"Your subscription details and renewal date can be reviewed through your account at my.rivohealth.co."</td></tr>
+        <tr><td>5</td><td>Refund policy</td><td><span class="tag ta">TBC</span></td><td>"Let me check your order status and the applicable policy before confirming the available options." Escalate to RIVO Admin. Never promise a refund.</td></tr>
+        <tr><td>6</td><td>Exact cancellation step-by-step process</td><td><span class="tag ta">TBC</span></td><td>Website confirms cancel/pause anytime. Direct to my.rivohealth.co. Escalate if they need help.</td></tr>
+        <tr><td>7</td><td>Provider review timeline</td><td><span class="tag ta">TBC</span></td><td>"Provider review and fulfillment timelines depend on the treatment and the approval process. We will keep you updated."</td></tr>
+        <tr><td>8</td><td>Pharmacy / fulfillment partner name</td><td><span class="tag ta">TBC</span></td><td>Do not name a specific pharmacy. "Once approved, your prescription moves into fulfillment."</td></tr>
+        <tr><td>9</td><td>Shipping providers</td><td><span class="tag ta">TBC</span></td><td>Do not name a specific shipping company. "Delivery is handled discreetly. You will receive shipping updates once your order is processed."</td></tr>
+        <tr><td>10</td><td>Delivery timelines</td><td><span class="tag ta">TBC</span></td><td>Do not give a specific number of days. "Delivery timelines depend on the fulfillment process."</td></tr>
+        <tr><td>11</td><td>Cold-chain process for injectables</td><td><span class="tag ta">TBC</span></td><td>If a customer reports a warm package, escalate to Fulfillment / Pharmacy immediately.</td></tr>
+        <tr><td>12</td><td>NAD+ / VAST availability and pricing</td><td><span class="tag ta">TBC</span></td><td>"Let me check on that and get back to you." Escalate to RIVO Admin.</td></tr>
+        <tr><td>13</td><td>Zendesk URL</td><td><span class="tag ta">TBC</span></td><td>[Add when confirmed]</td></tr>
+        <tr><td>14</td><td>Zendesk login credentials</td><td><span class="tag ta">TBC</span></td><td>[Add when confirmed]</td></tr>
+        <tr><td>15</td><td>Ticket Tracker (Google Sheet)</td><td><span class="tag ta">TBC</span></td><td>[Add Google Sheet link when ready]</td></tr>
+        <tr><td>16</td><td>Escalation contacts (specific names)</td><td><span class="tag ta">TBC</span></td><td>Use escalation routes in Section 8 until specific contacts are confirmed.</td></tr>
+        <tr><td>17</td><td>Failed payment process</td><td><span class="tag ta">TBC</span></td><td>"It looks like there may have been an issue with your payment. Let me escalate this to the right team." Escalate to Tech / Platform or Billing.</td></tr>
+        <tr><td>18</td><td>Chargeback handling process</td><td><span class="tag ta">TBC</span></td><td>Escalate to RIVO Admin immediately. Do not handle yourself.</td></tr>
       </table></div>
     </div>
 
@@ -724,36 +759,30 @@ tr:hover td{background:var(--bg)}
     <div class="section" id="s13">
       <div class="stag">Section 13 — Critical Reference</div>
       <h1>Website vs. Manual — Contradictions & Agent Next Steps</h1>
-      <p class="sdesc">The RIVO website (rivohealth.co) was reviewed against the compliance rules in this manual. 8 contradictions were found. This section tells you exactly what the website says, why it conflicts, and the exact script to use when a customer references it.</p>
-
-      <div class="callout purple">
-        <div class="ct">How to use this section</div>
-        <div class="cb">When a customer quotes something from the website that conflicts with what you are allowed to say, find the matching contradiction below and use the approved "Next Step" script. Never repeat website marketing claims as personal guarantees.</div>
-      </div>
-
+      <p class="sdesc">7 contradictions found between the RIVO website and this manual. When a customer quotes something from the website, use the approved script below.</p>
+      <div class="callout purple"><div class="ct">How to use this section</div><div class="cb">When a customer quotes something from the website that conflicts with what you are allowed to say, find the matching contradiction and use the approved next step script. Never repeat website marketing claims as personal guarantees.</div></div>
       <div id="contradictions"></div>
 
       <hr>
       <h2>Quick Reference: Website Claims Agents Must Never Repeat as Personal Guarantees</h2>
       <div class="tw"><table>
-        <tr><th>Website Claim</th><th>Risk Level</th><th>Why Agents Must Not Repeat It as a Guarantee</th></tr>
-        <tr><td>"96.8% success rate"</td><td><span class="risk-high">HIGH</span></td><td>Website's own disclaimer says this reflects fulfillment performance, not individual clinical outcomes.</td></tr>
-        <tr><td>"Clinically proven standard of care"</td><td><span class="risk-high">HIGH</span></td><td>Cannot be used to guarantee results for any individual.</td></tr>
-        <tr><td>"Highest rated clinical weight loss" (Tirzepatide)</td><td><span class="risk-high">HIGH</span></td><td>Comparative medical claim agents are not qualified to make.</td></tr>
+        <tr><th>Website Claim</th><th>Risk Level</th><th>Why Agents Must Not Repeat It</th></tr>
+        <tr><td>"96.8% success rate"</td><td><span class="risk-high">HIGH</span></td><td>Reflects fulfillment performance, not individual clinical outcomes.</td></tr>
+        <tr><td>"Clinically proven standard of care"</td><td><span class="risk-high">HIGH</span></td><td>Cannot guarantee results for any individual.</td></tr>
+        <tr><td>"Highest rated clinical weight loss" (Tirzepatide)</td><td><span class="risk-high">HIGH</span></td><td>Comparative medical claim agents cannot make.</td></tr>
         <tr><td>"Reduced side-effect profile" (Tirzepatide)</td><td><span class="risk-high">HIGH</span></td><td>Medical claim — side effect questions must be escalated.</td></tr>
-        <tr><td>Testimonials: lost 110lbs, 101lbs, 118lbs</td><td><span class="risk-med">MEDIUM</span></td><td>Individual results vary significantly. Cannot be promised to any customer.</td></tr>
-        <tr><td>"Cancel or Pause Your Plan Anytime"</td><td><span class="risk-med">MEDIUM</span></td><td>True per website — but exact internal step-by-step process is still TBC.</td></tr>
-        <tr><td>Fridays brand referenced as RIVO</td><td><span class="risk-med">MEDIUM</span></td><td>Customers may be confused. Explain Fridays is a benefit included in the RIVO plan.</td></tr>
-        <tr><td>No mention of compounded/FDA status in headlines</td><td><span class="risk-high">HIGH</span></td><td>Only in fine print. Agents must proactively clarify when asked — never say "FDA-approved."</td></tr>
+        <tr><td>Testimonials: lost 110lbs, 101lbs, 118lbs</td><td><span class="risk-med">MEDIUM</span></td><td>Results vary significantly. Cannot be promised to any customer.</td></tr>
+        <tr><td>"Cancel or Pause Your Plan Anytime"</td><td><span class="risk-med">MEDIUM</span></td><td>True per website — but exact internal step-by-step process still TBC.</td></tr>
+        <tr><td>No mention of compounded/FDA status in headlines</td><td><span class="risk-high">HIGH</span></td><td>Only in fine print. Agents must clarify honestly when asked.</td></tr>
       </table></div>
     </div>
 
-  </div><!-- end content -->
-</div><!-- end main -->
-</div><!-- end layout -->
+  </div>
+</div>
+</div>
 
 <script>
-const titles={home:'Home',refs:'Links & Contacts',s1:'1. Company Overview',s2:'2. Key Terms Explained',s3:'3. Compliance Rules',s4:'4. Products & Talking Points',s5:'5. Customer Journey',s6:'6. Support SOPs',s7:'7. Lead Recovery Playbook',s8:'8. Escalation Rules',s9:'9. Scripts & Templates',s10:'10. Objection Handling',s11:'11. Tone & QA Guidelines',s12:'12. TBC / Pending Items',s13:'13. Website Contradictions'};
+const titles={home:'Home',refs:'Agent Tools & Access',s1:'1. Company Overview',s2:'2. Key Terms Explained',s3:'3. Compliance Rules',s4:'4. Products & Talking Points',s5:'5. Customer Journey',s6:'6. Support SOPs',s7:'7. Lead Recovery Playbook',s8:'8. Escalation Rules',s9:'9. Scripts & Templates',s10:'10. Objection Handling',s11:'11. Tone & QA Guidelines',s12:'12. TBC / Pending Items',s13:'13. Website Contradictions'};
 
 function go(id){
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
@@ -782,40 +811,38 @@ function st(el,pid){
 function ta(h){h.classList.toggle('open');h.nextElementSibling.classList.toggle('open');}
 
 const terms=[
-  {n:'Telehealth',b:'Healthcare delivered online or by phone instead of in person. RIVO is a telehealth company — the entire customer experience happens online, including consultations and prescriptions.',tag:'Core concept',tc:'tb'},
-  {n:'GLP-1',b:'GLP-1 stands for Glucagon-Like Peptide-1. You do not need to remember the full name. GLP-1 is a type of medication that helps regulate blood sugar and appetite, which is why it is used for weight loss. Both Semaglutide and Tirzepatide are GLP-1 medications.',tag:'Medication class',tc:'tp'},
-  {n:'Semaglutide',b:'One of the two GLP-1 medications RIVO offers. The more affordable option, starting at $149/mo. Available as an injection or oral form. Works by mimicking a hormone that regulates appetite. Safe to describe as "the GLP-1 weight loss option." Do not make clinical claims about how effective it will be for any individual.',tag:'RIVO product',tc:'tg'},
-  {n:'Tirzepatide',b:'The other GLP-1 medication RIVO offers. Starting at $199/mo. It is described on the website as dual-action because it targets two hunger-related pathways (GLP-1 and GIP). Positioned as the more powerful option. IMPORTANT: The website says "reduced side-effect profile" and "highest rated clinical weight loss" — agents must never repeat these as personal guarantees. See Section 13 for the exact script.',tag:'RIVO product',tc:'tg'},
-  {n:'Compounded Medication',b:'Both Semaglutide and Tirzepatide offered by RIVO are compounded medications. This means they are custom-prepared versions of a drug, made in a regulated pharmacy facility — NOT the commercially manufactured, brand-name product. They are legal and produced in FDA-regulated facilities, but they are NOT FDA-approved for safety, efficacy, or quality in the same way that brand-name drugs (like Ozempic or Mounjaro) are.\n\nWhen a customer asks if the medication is FDA-approved, always answer honestly: "The medication is produced in an FDA-regulated facility, but compounded medications are not FDA-approved." Then share the medication safety information page.',tag:'Critical compliance',tc:'tr'},
-  {n:'Licensed Provider / Provider / Rimo Health',b:'A real, qualified doctor licensed to review patient information and prescribe medication. At RIVO, the provider network is called Rimo Health — a network of US-licensed doctors. When you refer to "the licensed provider" or "the clinical team," this is Rimo Health. Do not need to mention Rimo Health by name to customers unless they ask.',tag:'Key role',tc:'tg'},
-  {n:'Fridays',b:'A health and wellness membership brand included with every RIVO plan at no extra cost. Some website content and testimonials reference Fridays interchangeably with RIVO, which may confuse customers. If a customer asks what Fridays is: "Fridays is a wellness membership included with your RIVO plan at no additional cost. It gives you access to coaching, community support, and wellness resources."',tag:'Included brand',tc:'tp'},
-  {n:'SESH',b:'A fitness app included with every RIVO plan. If a customer asks about SESH: "SESH is a fitness app included with your plan to support your weight loss journey." Do not make claims about specific fitness outcomes from using the app.',tag:'Included app',tc:'tp'},
-  {n:'Intake Form / Online Intake',b:'The health questionnaire every RIVO customer fills out before getting treatment. It collects health history, current medications, and goals. The licensed provider uses this to decide if treatment is appropriate. Think of it as the online version of forms you fill in at a doctor\'s office. The intake link for weight loss is: my.rivohealth.co/intake/weight-loss',tag:'Core concept',tc:'tb'},
-  {n:'Provider Review',b:'After a customer submits their intake form, a licensed provider reads through it and decides whether to prescribe treatment. This is the medical decision step. Agents must never tell a customer they will be approved — only the provider can make that decision.',tag:'Core concept',tc:'tb'},
-  {n:'Prescription',b:'A formal written order from a licensed doctor allowing a patient to receive a specific medication. Once the provider approves, a prescription is written and sent to the pharmacy for fulfillment. Agents must never discuss specific prescription details.',tag:'Core concept',tc:'tb'},
+  {n:'Telehealth',b:'Healthcare delivered online instead of in person. RIVO is a telehealth company — the entire customer experience happens online, including consultations and prescriptions.',tag:'Core concept',tc:'tb'},
+  {n:'GLP-1',b:'GLP-1 stands for Glucagon-Like Peptide-1. A type of medication that helps regulate blood sugar and appetite, used for weight loss. Retatrutide, Semaglutide, and Tirzepatide are all in this class.',tag:'Medication class',tc:'tp'},
+  {n:'Retatrutide — RIVO\'s #1 Product',b:'RIVO\'s current number one weight loss medication. A triple-action formula targeting three metabolic pathways: GLP-1, GIP, and GCG. The most advanced option in RIVO\'s range. Pricing and format are TBC. It is a compounded medication and not FDA-approved in the same way as a brand-name drug.\n\nSafe to describe as: "Our most advanced GLP-1 weight loss option."\n\nNever: guarantee specific results, say it is FDA-approved, or promise it is better for any individual.',tag:'#1 Product',tc:'tg'},
+  {n:'Semaglutide',b:'One of the GLP-1 medications RIVO offers. Starting at $149/mo. Available as an injection or oral form. Works by mimicking a hormone that regulates appetite. Do not make clinical claims about how effective it will be for any individual.',tag:'RIVO product',tc:'tg'},
+  {n:'Tirzepatide',b:'A dual-action GLP-1/GIP medication. Starting at $199/mo. Targets two hunger-related pathways. IMPORTANT: The website says "reduced side-effect profile" and "highest rated clinical weight loss" — agents must never repeat these as personal guarantees. See Section 13.',tag:'RIVO product',tc:'tg'},
+  {n:'Compounded Medication',b:'All of RIVO\'s weight loss medications are compounded. They are custom-prepared in a regulated pharmacy facility — NOT a commercially manufactured, brand-name product. Produced in FDA-regulated facilities but NOT FDA-approved for safety, efficacy, or quality in the same way as brand-name drugs like Ozempic or Mounjaro.\n\nWhen a customer asks if the medication is FDA-approved:\n"The medication is produced in an FDA-regulated facility, but compounded medications are not FDA-approved in the same way as a brand-name drug. Your provider will review your information and determine whether it is appropriate for you."\n\nNever say "yes, it is FDA-approved." This is a serious compliance violation.',tag:'Critical compliance',tc:'tr'},
+  {n:'Licensed Provider / Provider / Rimo Health',b:'A real, qualified doctor licensed to review patient information and prescribe medication. At RIVO, the provider network is Rimo Health — a network of US-licensed doctors. When you say "the licensed provider" or "the clinical team," this is Rimo Health. Do not mention Rimo Health by name to customers unless they specifically ask.',tag:'Key role',tc:'tg'},
+  {n:'Intake Form / Online Intake',b:'The health questionnaire every RIVO customer fills out before getting treatment. Collects health history, current medications, and goals. The provider uses this to decide if treatment is appropriate. Intake link: my.rivohealth.co/intake/weight-loss',tag:'Core concept',tc:'tb'},
+  {n:'Provider Review',b:'After a customer submits their intake form, a licensed provider reads through it and decides whether to prescribe treatment. Agents must never tell a customer they will be approved — only the provider can make that decision.',tag:'Core concept',tc:'tb'},
+  {n:'Prescription',b:'A formal written order from a licensed doctor allowing a patient to receive a specific medication. Once approved, it is sent to the pharmacy for fulfillment. Agents must never discuss specific prescription details.',tag:'Core concept',tc:'tb'},
   {n:'Fulfillment',b:'The process of preparing and shipping the customer\'s order after a prescription is approved. "Your order is in fulfillment" means the medication is being prepared and will be shipped soon.',tag:'Core concept',tc:'tb'},
-  {n:'Patient Portal',b:'The online account area at my.rivohealth.co where customers can manage their subscription, view order status, and access account details. Direct customers here for account management, cancellation, or subscription questions.',tag:'Key link',tc:'tg'},
+  {n:'Patient Portal',b:'The online account area at my.rivohealth.co where customers can manage their subscription, view order status, and access account details. Direct customers here for cancellation, subscription, and account management.',tag:'Key link',tc:'tg'},
   {n:'Discreet Delivery',b:'The medication arrives in plain, unmarked packaging with no RIVO branding or medical labels on the outside. This is intentional — many customers choose RIVO specifically for privacy.',tag:'Selling point',tc:'tg'},
-  {n:'Subscription',b:'A recurring payment arrangement — the customer pays on a regular schedule to keep receiving their medication. The website confirms customers can cancel or pause anytime. The exact step-by-step process is still TBC — direct to my.rivohealth.co or escalate.',tag:'TBC details',tc:'ta'},
-  {n:'Cold-Chain',b:'Some injectable medications need to be kept cold during shipping and storage. If the temperature is not maintained, the medication may be ineffective or unsafe. If a customer reports their package arrived warm, escalate to the Fulfillment / Pharmacy team immediately.',tag:'Delivery term',tc:'tb'},
-  {n:'Injectable',b:'A medication given by injection (a needle) rather than taken as a pill. Some GLP-1 medications are injectables. If a customer asks how to inject their medication, escalate to the clinical team — do not provide any instructions yourself.',tag:'Medical term',tc:'tb'},
-  {n:'LegitScript',b:'An independent organization that verifies the legitimacy of online pharmacies and healthcare providers. RIVO displays a LegitScript seal on its website. If a customer asks whether RIVO is legitimate: "RIVO is LegitScript verified, which is an independent seal of legitimacy for online healthcare providers."',tag:'Trust signal',tc:'tg'},
+  {n:'Subscription',b:'A recurring payment arrangement. The customer pays on a regular schedule to keep receiving their medication. The website confirms customers can cancel or pause anytime. The exact step-by-step process is TBC — direct to my.rivohealth.co.',tag:'TBC details',tc:'ta'},
+  {n:'Cold-Chain',b:'Some injectable medications need to be kept cold during shipping and storage. If the temperature is not maintained, the medication may be ineffective or unsafe. If a customer reports their package arrived warm, escalate to Fulfillment / Pharmacy immediately.',tag:'Delivery term',tc:'tb'},
+  {n:'Injectable',b:'A medication given by injection (a needle) rather than taken as a pill. If a customer asks how to inject their medication, escalate to the clinical team — do not provide any instructions yourself.',tag:'Medical term',tc:'tb'},
+  {n:'LegitScript',b:'An independent organization that verifies the legitimacy of online healthcare providers. RIVO displays a LegitScript seal on its website. If a customer asks whether RIVO is legitimate: "RIVO is LegitScript verified, which is an independent seal of legitimacy for online healthcare providers."',tag:'Trust signal',tc:'tg'},
   {n:'Chargeback',b:'When a customer disputes a charge with their bank and the bank reverses the payment. More serious than a standard refund — the bank is involved and it has financial and legal consequences. Escalate any chargeback immediately to RIVO Admin. Never handle it yourself.',tag:'Escalate immediately',tc:'tr'},
-  {n:'CRM / Zendesk',b:'CRM stands for Customer Relationship Management. It is the software used to log customer interactions and manage follow-ups. RIVO will use Zendesk as its helpdesk system. The Zendesk URL and login are TBC — log interactions manually in the Google Sheet ticket tracker until confirmed.',tag:'TBC',tc:'ta'},
-  {n:'TBC',b:'To Be Confirmed. Information that has not been officially finalized yet. When you see TBC, use the temporary workaround in Section 12. Never guess or make something up for a customer.',tag:'Important',tc:'ta'},
+  {n:'CRM / Zendesk',b:'CRM stands for Customer Relationship Management. It is the software used to log customer interactions and manage follow-ups. RIVO will use Zendesk. The Zendesk URL and login are TBC — log interactions manually in the Google Sheet until confirmed.',tag:'TBC',tc:'ta'},
+  {n:'TBC',b:'To Be Confirmed. Information that has not been officially finalized. When you see TBC, use the temporary workaround in Section 12. Never guess or make something up for a customer.',tag:'Important',tc:'ta'},
   {n:'Escalate / Escalation',b:'To pass a customer issue to the right specialist team. Escalating is not a failure — it is the correct action when something is outside your scope. Section 8 lists exactly when and where to escalate.',tag:'Core action',tc:'tb'},
   {n:'Opt-Out',b:'When a customer asks not to be contacted anymore. If they say anything like "stop calling me," "remove me," "unsubscribe," or "do not contact me again" — stop all outreach immediately and update their record. This is a legal requirement.',tag:'Legal requirement',tc:'tr'},
 ];
 
 const contradictions=[
   {n:'Contradiction 1 — "96.8% Success Rate"',risk:'HIGH',ws:'The homepage prominently displays "96.8% success rate."',why:'Agents must never guarantee results or imply that treatment will work for any individual. The website\'s own fine print states this figure "reflects recent internal fulfillment and delivery performance for paid orders" and "does not represent clinical outcomes or individual results."',next:'If a customer says "the website says 96.8% success rate, so it will work for me":',script:'"We are proud of the outcomes our members experience overall. That figure reflects fulfillment and delivery performance — not individual clinical outcomes. Results can vary by person, and we cannot guarantee a specific result for any individual. The provider will review your information and determine whether treatment is appropriate for you."',avoid:'Never use the 96.8% figure to reassure a customer that the medication will work for them personally.'},
-  {n:'Contradiction 2 — "Clinically Proven Standard of Care"',risk:'HIGH',ws:'Every plan is listed as including "Clinically proven standard of care."',why:'Agents must not make clinical efficacy claims or imply that treatment is guaranteed to produce results. Additionally, RIVO\'s medications are compounded and not FDA-approved.',next:'If a customer asks what "clinically proven" means:',script:'"RIVO\'s plans follow established clinical protocols for GLP-1 weight loss treatment, guided by licensed providers. The provider will review your specific information and determine whether the treatment is appropriate for you. Results can vary by person."',avoid:'Never say "it is clinically proven to work for you" or use this phrase to guarantee an outcome.'},
-  {n:'Contradiction 3 — "Highest Rated Clinical Weight Loss" and "Reduced Side-Effect Profile" (Tirzepatide)',risk:'HIGH',ws:'Tirzepatide is described as "#1 Rated for Results" with a "Reduced side-effect profile."',why:'Agents must never make comparative medical claims between medications or imply a medication has fewer side effects. This is a medical claim agents are not qualified to make.',next:'If a customer asks whether Tirzepatide has fewer side effects than Semaglutide:',script:'"That is a medical question about how the medications compare for your specific situation. I cannot give medical advice on that. The licensed provider will review your information and determine which treatment option is appropriate for you. I can also share our medication safety information page for more detail."',avoid:'Never tell a customer Tirzepatide has fewer side effects or guarantee a better experience with one medication over the other.'},
-  {n:'Contradiction 4 — "Cancel or Pause Your Plan Anytime"',risk:'MEDIUM',ws:'"Cancel or Pause Your Plan Anytime" is listed as a key advantage on the website.',why:'The website commits to this promise, but the exact internal step-by-step cancellation process, notice period, and portal workflow are still TBC internally.',next:'When a customer asks how to cancel or pause:',script:'"Yes, you can cancel or pause your plan at any time — that is part of what RIVO offers. The easiest way to do this is through your account at my.rivohealth.co. If you need help navigating it, I can escalate this to the right team to walk you through the process."',avoid:'Do not commit to a specific notice period, cancellation deadline, or exact step-by-step process until confirmed internally.'},
-  {n:'Contradiction 5 — Specific Weight Loss Numbers in Testimonials',risk:'MEDIUM',ws:'Customer testimonials show: "lost 110lbs," "lost 101lbs," "lost 118lbs," "lost 118lbs," "lost 55lbs."',why:'Agents must never promise a specific amount of weight loss. Customers may reference these testimonials and expect similar results.',next:'If a customer says "the website shows someone lost 110lbs — will I get the same results?":',script:'"Those are real member stories and we are genuinely proud of them. However, results vary significantly by person — they depend on individual health history, how consistently the plan is followed, lifestyle factors, and the provider\'s recommendations. We cannot guarantee a specific amount of weight loss for any individual."',avoid:'Never confirm or imply that any customer will achieve results similar to the testimonials.'},
-  {n:'Contradiction 6 — "Fridays" Brand Referenced Interchangeably With RIVO',risk:'MEDIUM',ws:'Some testimonials and website sections reference "Fridays" as if it is RIVO itself. Fridays membership is listed as included in every plan.',why:'Source documents did not explain Fridays. Agents had no guidance on what it is or how to explain it to customers who may be confused.',next:'If a customer asks "What is Fridays?" or "I thought I was signing up for RIVO, not Fridays":',script:'"Fridays is a wellness membership that is included with your RIVO plan at no additional cost. It gives you access to coaching, community support, and wellness resources as part of your overall plan. You signed up with RIVO Health — Fridays is simply one of the benefits included."',avoid:'Do not let a customer think they signed up for the wrong service or that Fridays is a separate charge.'},
-  {n:'Contradiction 7 — Compounded Medication FDA Status Not in Original Agent Training',risk:'HIGH',ws:'A disclaimer at the bottom of the website states: "Compounded medications have not been evaluated or approved by the FDA for safety, efficacy, or quality."',why:'The original training documents never trained agents on how to handle questions about FDA approval or compounded medication status. This is a critical compliance gap because customers will ask — especially after seeing this disclaimer in the fine print.',next:'If a customer asks whether the medication is FDA-approved:',script:'"The medications RIVO offers are compounded — they are produced in FDA-regulated facilities, but they are not FDA-approved in the same way as commercially manufactured brand-name drugs like Ozempic or Mounjaro. Your licensed provider reviews your information and determines whether the medication is appropriate for you. I can also share our medication safety information page for full details."',avoid:'Never say "Yes, it is FDA-approved." This is factually incorrect and a serious compliance violation.'},
-  {n:'Contradiction 8 — "Rimo Health" Not Previously in Agent Training',risk:'MEDIUM',ws:'The website\'s fine print states: "Rimo Health, a network of US-licensed doctors... A Rimo Health clinician will meet with an individual after checkout to determine if they qualify for a prescription."',why:'Source documents never mentioned Rimo Health. Agents had no guidance on whether to reference it by name or what to say if a customer asks.',next:'Do not proactively mention Rimo Health. If a customer asks "Who is reviewing my intake?" or specifically asks about Rimo Health:',script:'"Your intake is reviewed by a licensed medical provider from the clinical team that works with RIVO. They are US-licensed doctors who determine whether treatment is appropriate based on your intake information." If they ask about Rimo Health by name: "Rimo Health is the network of licensed doctors that works with RIVO to handle provider reviews and prescriptions for our members."',avoid:'Do not proactively bring up Rimo Health. Use "licensed provider" or "the clinical team" in standard conversations.'},
+  {n:'Contradiction 2 — "Clinically Proven Standard of Care"',risk:'HIGH',ws:'Every plan is listed as including "Clinically proven standard of care."',why:'Agents must not make clinical efficacy claims or imply that treatment is guaranteed to produce results. RIVO\'s medications are compounded and not FDA-approved.',next:'If a customer asks what "clinically proven" means:',script:'"RIVO\'s plans follow established clinical protocols for GLP-1 weight loss treatment, guided by licensed providers. The provider will review your specific information and determine whether the treatment is appropriate for you. Results can vary by person."',avoid:'Never say "it is clinically proven to work for you" or use this phrase to guarantee an outcome.'},
+  {n:'Contradiction 3 — "Highest Rated Clinical Weight Loss" and "Reduced Side-Effect Profile" (Tirzepatide)',risk:'HIGH',ws:'Tirzepatide is described as "#1 Rated for Results" with a "Reduced side-effect profile."',why:'Agents must never make comparative medical claims between medications or imply a medication has fewer side effects. This is a medical claim agents are not qualified to make.',next:'If a customer asks whether Tirzepatide has fewer side effects:',script:'"That is a medical question about how the medications compare for your specific situation. I cannot give medical advice on that. The licensed provider will review your information and determine which treatment option is appropriate for you."',avoid:'Never tell a customer Tirzepatide has fewer side effects or guarantee a better experience with one medication over the other.'},
+  {n:'Contradiction 4 — "Cancel or Pause Your Plan Anytime"',risk:'MEDIUM',ws:'"Cancel or Pause Your Plan Anytime" is listed as a key advantage on the website.',why:'The website commits to this promise, but the exact internal step-by-step cancellation process, notice period, and portal workflow are still TBC internally.',next:'When a customer asks how to cancel or pause:',script:'"Yes, you can cancel or pause your plan at any time. The easiest way to do this is through your account at my.rivohealth.co. If you need help navigating it, I can escalate this to the right team to walk you through the process."',avoid:'Do not commit to a specific notice period, cancellation deadline, or exact step-by-step process until confirmed internally.'},
+  {n:'Contradiction 5 — Specific Weight Loss Numbers in Testimonials',risk:'MEDIUM',ws:'Customer testimonials show: "lost 110lbs," "lost 101lbs," "lost 118lbs," "lost 55lbs."',why:'Agents must never promise a specific amount of weight loss.',next:'If a customer says "the website shows someone lost 110lbs — will I get the same results?":',script:'"Those are real member stories and we are genuinely proud of them. However, results vary significantly by person — they depend on individual health history, how consistently the prescribed course is followed, lifestyle factors, and the provider\'s recommendations. We cannot guarantee a specific amount of weight loss for any individual."',avoid:'Never confirm or imply that any customer will achieve results similar to the testimonials.'},
+  {n:'Contradiction 6 — Compounded Medication FDA Status',risk:'HIGH',ws:'A disclaimer at the bottom of the website states: "Compounded medications have not been evaluated or approved by the FDA for safety, efficacy, or quality."',why:'Agents must be trained to handle this question honestly. Saying the medication is FDA-approved is a compliance violation.',next:'If a customer asks whether the medication is FDA-approved:',script:'"The medications RIVO offers are compounded — they are produced in FDA-regulated facilities, but they are not FDA-approved in the same way as commercially manufactured brand-name drugs like Ozempic or Mounjaro. Your licensed provider reviews your information and determines whether the medication is appropriate for you."',avoid:'Never say "Yes, it is FDA-approved." This is factually incorrect and a serious compliance violation.'},
+  {n:'Contradiction 7 — "Rimo Health" Not Previously in Agent Training',risk:'MEDIUM',ws:'The website\'s fine print states: "Rimo Health, a network of US-licensed doctors... A Rimo Health clinician will meet with an individual after checkout to determine if they qualify for a prescription."',why:'Source documents never mentioned Rimo Health. Agents need guidance on whether to reference it.',next:'Do not proactively mention Rimo Health. If a customer asks "who is reviewing my intake?":',script:'"Your intake is reviewed by a licensed medical provider from the clinical team that works with RIVO. They are US-licensed doctors who determine whether treatment is appropriate based on your intake information." If they ask about Rimo Health by name: "Rimo Health is the network of licensed doctors that works with RIVO to handle provider reviews and prescriptions for our members."',avoid:'Do not proactively bring up Rimo Health in standard conversations.'},
 ];
 
 function buildTerms(){
@@ -833,8 +860,8 @@ function buildTerms(){
 function buildContradictions(){
   const c=document.getElementById('contradictions');
   if(!c)return;
-  const riskClass={'HIGH':'risk-high','MEDIUM':'risk-med','LOW':'risk-low'};
-  c.innerHTML=contradictions.map((ct,i)=>`
+  const riskClass={'HIGH':'risk-high','MEDIUM':'risk-med'};
+  c.innerHTML=contradictions.map(ct=>`
     <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin:14px 0">
       <div style="background:var(--danger-light);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px">
         <span style="font-size:13px;font-weight:700;font-family:sans-serif;color:var(--danger)">${ct.n}</span>
@@ -850,36 +877,35 @@ function buildContradictions(){
 }
 
 const si=[
-  {t:'VAST men\'s health ED erectile dysfunction',s:'s2',l:'Key Terms — VAST / ED'},
-  {t:'NAD+ wellness',s:'s2',l:'Key Terms — NAD+'},
-  {t:'GLP-1 semaglutide tirzepatide',s:'s2',l:'Key Terms — GLP-1 / Sema / Tirz'},
+  {t:'Retatrutide number 1 product triple action',s:'s2',l:'Key Terms — Retatrutide (#1 Product)'},
+  {t:'GLP-1 semaglutide tirzepatide',s:'s2',l:'Key Terms — GLP-1 Medications'},
   {t:'compounded FDA approved medication',s:'s2',l:'Key Terms — Compounded Medication'},
-  {t:'Fridays SESH Rimo Health',s:'s2',l:'Key Terms — Fridays / SESH / Rimo Health'},
+  {t:'Rimo Health provider clinical',s:'s2',l:'Key Terms — Rimo Health / Provider'},
   {t:'intake form online intake',s:'s2',l:'Key Terms — Intake Form'},
-  {t:'provider review',s:'s2',l:'Key Terms — Provider Review'},
-  {t:'discreet delivery',s:'s2',l:'Key Terms — Discreet Delivery'},
+  {t:'provider review approval',s:'s2',l:'Key Terms — Provider Review'},
+  {t:'discreet delivery packaging',s:'s2',l:'Key Terms — Discreet Delivery'},
   {t:'subscription cancel pause',s:'s2',l:'Key Terms — Subscription'},
-  {t:'chargeback',s:'s2',l:'Key Terms — Chargeback'},
-  {t:'LegitScript legitimate verified',s:'s2',l:'Key Terms — LegitScript'},
+  {t:'chargeback refund',s:'s2',l:'Key Terms — Chargeback'},
   {t:'96.8 success rate guarantee',s:'s13',l:'Contradiction 1 — 96.8% Success Rate'},
-  {t:'FDA approved compounded',s:'s13',l:'Contradiction 7 — FDA / Compounded Status'},
+  {t:'FDA approved compounded',s:'s13',l:'Contradiction 6 — FDA / Compounded Status'},
   {t:'tirzepatide side effects reduced',s:'s13',l:'Contradiction 3 — Tirzepatide Claims'},
   {t:'cancel pause anytime',s:'s13',l:'Contradiction 4 — Cancel Anytime'},
-  {t:'Fridays confused brand',s:'s13',l:'Contradiction 6 — Fridays Brand'},
-  {t:'Rimo Health provider network',s:'s13',l:'Contradiction 8 — Rimo Health'},
+  {t:'Rimo Health provider network',s:'s13',l:'Contradiction 7 — Rimo Health'},
   {t:'testimonials weight loss results lbs',s:'s13',l:'Contradiction 5 — Testimonial Results'},
   {t:'compliance rules medical advice',s:'s3',l:'Compliance Rules'},
-  {t:'do not say list never say',s:'s3',l:'Compliance — Do Not Say List'},
+  {t:'do not say never say renewal',s:'s3',l:'Compliance — Do Not Say List'},
   {t:'escalation escalate route',s:'s8',l:'Escalation Rules'},
   {t:'refund cancel complaint',s:'s6',l:'Support SOPs'},
+  {t:'results second month course completion',s:'s6',l:'SOP 10 — Customer Unhappy with Results'},
   {t:'abandoned form lead recovery',s:'s7',l:'Lead Recovery Playbook'},
   {t:'call script SMS email template',s:'s9',l:'Scripts & Templates'},
   {t:'objection handling price expensive',s:'s10',l:'Objection Handling'},
   {t:'tone quality QA scorecard',s:'s11',l:'Tone & QA Guidelines'},
   {t:'customer journey steps',s:'s5',l:'Customer Journey'},
-  {t:'pricing $149 $199 semaglutide tirzepatide',s:'refs',l:'Links & Contacts — Pricing'},
-  {t:'website portal phone email contact',s:'refs',l:'Agent Quick Reference'},
+  {t:'pricing $149 $199 retatrutide semaglutide tirzepatide',s:'refs',l:'Agent Tools & Access — Pricing'},
+  {t:'website portal phone email contact',s:'refs',l:'Agent Tools & Access'},
   {t:'TBC pending workaround Zendesk Google Sheet',s:'s12',l:'TBC / Pending Items'},
+  {t:'active customer check in course completion',s:'s9',l:'Scripts — Active Customer Check-In'},
 ];
 
 function doSearch(v){
@@ -888,12 +914,11 @@ function doSearch(v){
   const low=v.toLowerCase();
   const m=si.filter(x=>x.t.toLowerCase().includes(low)).slice(0,7);
   if(!m.length){re.style.display='none';return;}
-  re.innerHTML=m.map(x=>`<div class="sr-item" onclick="go('${x.s}')"><div>${x.l}</div><div class="sr-sec">→ ${titles[x.s]||x.s}</div></div>`).join('');
+  re.innerHTML=m.map(x=>`<div class="sr-item" onclick="go('${x.s}')"><div class="sr-title">${x.l}</div><div class="sr-sec">→ ${titles[x.s]||x.s}</div></div>`).join('');
   re.style.display='block';
 }
 
-document.addEventListener('click',e=>{if(!e.target.closest('.sb-search'))document.getElementById('sr').style.display='none';});
-
+document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))document.getElementById('sr').style.display='none';});
 buildTerms();
 buildContradictions();
 </script>
